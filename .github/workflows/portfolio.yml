@@ -73,6 +73,12 @@ jobs:
               python projects/business-analytics-lab/cohort_export.py results/retail.json --out results/cohorts.csv
               cp data/retail/manifest.json results/manifest.json ;;
           esac
+      - name: Browser inference acceptance
+        if: matrix.project == 'visual-search-lab'
+        run: |
+          pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+          python projects/visual-search-lab/check_browser_demo.py vision-model data/fashion
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-${{ matrix.project }}
@@ -113,6 +119,7 @@ jobs:
           pip install playwright==1.52.0
           python -m playwright install --with-deps chromium
           python dashboard/browser_check.py benchmark-report.html --out screenshots
+          python dashboard/check_digit_demo.py artifacts/benchmark-spiking-learning/digit-demo.html
       - name: Check Docker build and runtime
         run: |
           docker build -t benchmark-observatory .
@@ -145,8 +152,17 @@ jobs:
       - run: python projects/spiking-learning-lab/robustness.py --report results/spiking.json
       - run: python projects/spiking-learning-lab/inference.py
       - run: python projects/spiking-learning-lab/step_sensitivity.py --report results/spiking.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          python projects/spiking-learning-lab/export_portable.py --out results/digit-demo.html --fixtures /tmp/digit-fixtures.json
+          node projects/spiking-learning-lab/check_portable.mjs /tmp/digit-fixtures.json
+          rm /tmp/digit-fixtures.json
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-spiking-learning
-          path: results/spiking.json
+          path: |
+            results/spiking.json
+            results/digit-demo.html
           if-no-files-found: error

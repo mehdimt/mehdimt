@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add an actual-model browser search interface and portable offline LIF digit inference with Python/JavaScript parity and Chromium acceptance.
+
 - Add track lifecycle diagnostics, paired per-class retrieval bootstrap, recommendation novelty/exposure/diversity, LIF simulation-budget sensitivity, and aggregate RFM analysis. Expose reports in the observatory and extend acceptance checks.
 
 - Exercise real trained image inference over HTTP, render and decode a local tracking clip, validate cold/warm recommendation profiles, add local digit inference, and expose purchase cohorts and noise robustness in the browser.
