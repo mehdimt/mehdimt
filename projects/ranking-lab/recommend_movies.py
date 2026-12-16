@@ -28,7 +28,7 @@ def recommend(positive,genres,liked,excluded,k=10):
     order=np.argsort(-score,kind="stable")
     return [(int(i),float(score[i])) for i in order if available[i] and i not in excluded][:k]
 
-def run(path,liked,excluded,k):
+def load_catalog(path):
     with zipfile.ZipFile(path) as z:
         ratings=read_ratings(z,"u1.base")
         titles={}
@@ -45,6 +45,10 @@ def run(path,liked,excluded,k):
     positive=np.zeros((943,1682),dtype=np.float32)
     for u,i,r,_ in ratings:
         positive[u,i]=r>=4
+    return positive,genres,titles
+
+def run(path,liked,excluded,k):
+    positive,genres,titles=load_catalog(path)
     rows=recommend(positive,genres,liked,excluded,k)
     return {"protocol":"new profile, train-only hybrid; popularity without preferences",
             "recommendations":[{"movie_id":i+1,"title":titles[i],"score":v} for i,v in rows]}
