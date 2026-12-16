@@ -17,7 +17,7 @@ jobs:
       - run: node projects/ranking-lab/demo.mjs
   public-data:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -33,6 +33,9 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-benchmarks.txt
       - run: pip install -r requirements-benchmarks.txt
+      - name: Install CPU PyTorch
+        if: matrix.project == 'visual-search-lab'
+        run: pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
       - name: Run unit tests
         working-directory: projects/${{ matrix.project }}
         run: python -m unittest -v
@@ -43,10 +46,12 @@ jobs:
             tracking-lab)
               python tools/dataio.py video --out data/video
               python projects/tracking-lab/video_benchmark.py data/video/vtest.avi --out results/tracking.json
+              python projects/tracking-lab/stress_test.py --report results/tracking.json
               cp data/video/manifest.json results/manifest.json ;;
             visual-search-lab)
               python tools/dataio.py fashion --out data/fashion
               python projects/visual-search-lab/fashion_benchmark.py data/fashion --out results/fashion.json
+              python projects/visual-search-lab/deep_retrieval.py data/fashion --report results/fashion.json
               cp data/fashion/manifest.json results/manifest.json ;;
             ranking-lab)
               python tools/dataio.py movielens --out data/movielens
@@ -55,6 +60,7 @@ jobs:
             business-analytics-lab)
               python tools/dataio.py retail --out data/retail
               python projects/business-analytics-lab/retail_benchmark.py data/retail/online-retail.zip --out results/retail.json
+              python projects/business-analytics-lab/forecast.py --report results/retail.json
               cp data/retail/manifest.json results/manifest.json ;;
           esac
       - uses: actions/upload-artifact@v4
@@ -84,11 +90,18 @@ jobs:
           cp artifacts/benchmark-ranking-lab/ranking.json results/
           cp artifacts/benchmark-business-analytics-lab/retail.json results/
           python dashboard/export.py --results results --out benchmark-report.html
+      - name: Browser acceptance
+        run: |
+          pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+          python dashboard/browser_check.py benchmark-report.html --out screenshots
       - name: Check Docker build
         run: docker build -t benchmark-observatory .
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-observatory
-          path: benchmark-report.html
+          path: |
+            benchmark-report.html
+            screenshots/
           if-no-files-found: error
           retention-days: 30

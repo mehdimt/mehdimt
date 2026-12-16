@@ -46,35 +46,62 @@ def fit(train, genres, users=943, items=1682):
     u,s,vt=np.linalg.svd(positive,full_matrices=False)
     rank=min(32,len(s))
     latent=(u[:,:rank]*s[:rank])@vt[:rank]
-    return seen, {"truncated_svd": latent, "popularity": np.broadcast_to(pop, cf.shape), "item_cosine_cf": cf,
+    # Shrink personalized scores toward popularity for sparse histories.
+    support=positive.sum(axis=1,keepdims=True)
+    weight=support/(support+10.0)
+    adaptive=weight*(.7*cf+.3*content)+(1-weight)*pop
+    return seen, {"adaptive_hybrid": adaptive, "truncated_svd": latent, "popularity": np.broadcast_to(pop, cf.shape), "item_cosine_cf": cf,
                   "hybrid": .7*cf + .2*content + .1*pop}
 
 
-def evaluate(train, test, genres, k=10, users=943, items=1682):
+def evaluate(train, test, genres, k=10, users=943, items=1682, known_catalog_only=False):
     if not 0<k<=items:
         raise ValueError("Invalid k")
     seen,scores = fit(train,genres,users,items)
+    available=seen.any(axis=0) if known_catalog_only else np.ones(items,dtype=bool)
     truth = [set() for _ in range(users)]
+    excluded_relevant=0
     for u,i,r,_ in test:
         if seen[u,i]:
             raise ValueError("Train/test interaction overlap")
         if r>=4:
-            truth[u].add(i)
+            if available[i]:
+                truth[u].add(i)
+            else:
+                excluded_relevant+=1
     active = [u for u in range(users) if truth[u]]
     if not active:
         raise ValueError("No relevant test ratings")
     output = {}
+    per_user={}
+    support=np.zeros(users,dtype=int)
+    for u,i,r,_ in train:
+        support[u]+=int(r>=4)
     for name, matrix in scores.items():
         rows=[]
         coverage=set()
         for u in active:
             order=np.argsort(-matrix[u],kind="stable")
-            ranked=order[~seen[u,order]][:k]
+            ranked=order[(~seen[u,order]) & available[order]][:k]
             rows.append(metrics(ranked,truth[u],k))
             coverage.update(map(int,ranked))
         output[name] = dict(zip(["precision_at_k","recall_at_k","ndcg_at_k"], map(float,np.mean(rows,axis=0))))
-        output[name]["catalog_coverage"] = len(coverage)/items
-    return {"evaluated_users":len(active),"k":k,"methods":output}
+        output[name]["catalog_coverage"] = len(coverage)/int(available.sum())
+        per_user[name]=np.asarray(rows)
+    segments={}
+    for label,mask in [("cold_no_positive",support[active]==0),("sparse_1_to_9", (support[active]>0)&(support[active]<10)),
+                       ("warm_10_plus",support[active]>=10)]:
+        if mask.any():
+            segments[label]={"users":int(mask.sum()),"ndcg_at_k":{name:float(rows[mask,2].mean()) for name,rows in per_user.items()}}
+    # Paired user bootstrap, fixed seed, descriptive percentile interval.
+    difference=per_user["adaptive_hybrid"][:,2]-per_user["popularity"][:,2]
+    rng=np.random.default_rng(47)
+    draws=difference[rng.integers(0,len(difference),size=(1000,len(difference)))].mean(axis=1)
+    return {"evaluated_users":len(active),"k":k,"methods":output,"segments":segments,
+            "candidate_catalog":"train-observed items" if known_catalog_only else "full metadata catalog",
+            "candidate_items":int(available.sum()),"excluded_relevant_interactions":excluded_relevant,
+            "adaptive_minus_popularity_ndcg":{"mean":float(difference.mean()),
+              "bootstrap_95_percentile":[float(x) for x in np.quantile(draws,[.025,.975])],"replicates":1000,"seed":47}}
 
 
 def run(path):
@@ -103,6 +130,9 @@ def run(path):
     temporal=evaluate(past,future,genres)
     temporal.update(train_ratings=len(past),test_ratings=len(future),cutoff_unix=cutoff)
     result["temporal_protocol"]=temporal
+    known=evaluate(past,future,genres,known_catalog_only=True)
+    known.update(train_ratings=len(past),test_ratings=len(future),cutoff_unix=cutoff)
+    result["temporal_known_catalog"]=known
     result["svd_rank"]=32
     result.update(dataset="MovieLens 100K",split="official u1.base/u1.test (random, not temporal)",
                   train_ratings=len(train),test_ratings=len(test),relevance="rating >= 4",elapsed_seconds=perf_counter()-t)

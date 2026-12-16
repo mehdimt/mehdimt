@@ -48,3 +48,13 @@ Run from repository root. Cohorts represent observed repeat purchasing, not veri
 The extended benchmark adds aggregate recency/frequency business-rule segments, anchored to the last observed sale date. Recent means at most 90 days since last purchase; repeat means two or more distinct sale invoices. Gross sales (not net CLV) are summarized by segment. No personal customer IDs are exported.
 
 See the [Benchmark Observatory](../../dashboard/) for interactive reports.
+
+## Forecasting baseline
+
+Run the additional monthly one-step-ahead rolling-origin backtest after generating the real-data report:
+
+```sh
+python projects/business-analytics-lab/forecast.py --report results/retail.json
+```
+
+It excludes both boundary months conservatively, checks month continuity, starts with three historical complete months, and compares last-month and trailing-three-month averages without using future observations. Reports fold-level predictions, MAE and WAPE. With only one year of observations, seasonal or production forecast claims are unwarranted.

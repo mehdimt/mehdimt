@@ -1,0 +1,24 @@
+# Evaluation and evidence
+
+This portfolio distinguishes runnable AI-assisted experiments from previous academic and professional work. Methods are not described as better without comparative evidence. All four public-data experiments, report export, HTTP tests and Docker build passed at [checkpoint 3d056de](https://github.com/mehdimt/mehdimt/actions/runs/49786249286).
+
+## Verified prior baseline (checkpoint 3d056de)
+
+| Task | Protocol | Result |
+| :--- | :--- | :--- |
+| Visual search | Fashion-MNIST, 1,000 test queries | Pixel P@10 0.7710 / AP@10 0.7208; gradient P@10 0.7353; ridge P@10 0.7735 / AP@10 0.7147 |
+| Recommendation | Official MovieLens u1 split, 456 users | Hybrid nDCG@10 0.4101, item-CF 0.4085, SVD 0.4046, popularity 0.2606 |
+| Recommendation | Global chronological split, 290 users, full metadata catalog | Popularity nDCG@10 0.2706, hybrid 0.2670, SVD 0.1274, item-CF 0.1176 |
+| Tracking | Unlabeled OpenCV video | 250 decoded frames, 1,306 detected regions; no MOT accuracy claim |
+| Retail | UCI Online Retail | 541,909 input rows; 541,907 accepted; 4,339 observed buyers with IDs; 2,704 buyers active in multiple months |
+
+The CNN, adaptive ranking, stress test, forecasting and browser acceptance are subsequent experiments. See the latest commit-specific Actions run for their actual outcomes. The previous checkpoint's figures remain fixed historical evidence.
+
+## Reproduction and interpretation
+
+- Fixed splits/seeds and pinned direct dependencies; manifests hash downloaded inputs.
+- Report validation and test outcomes separately from model quality.
+- Runtime measurements are hardware dependent; no production SLA.
+- Do not use the test split to select hyperparameters or compare results across incompatible protocols.
+- No source video or customer-level records in public artifacts. Fashion-MNIST example images are small, attributed samples from the MIT-licensed dataset.
+- Official MOTChallenge/KITTI evaluation is not claimed. Aggregate retail revenue is not profit; observed activity is not a validated churn model.

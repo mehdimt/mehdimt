@@ -59,3 +59,19 @@ Ground-truth boxes are supplied as oracle detections in randomized order; ground
 The extended experiment adds a center/velocity Kalman filter with Joseph-form covariance update and IoU-gated global assignment. All three trackers receive identical foreground regions. No labels are available for the OpenCV sample; do not rank tracker quality by number of IDs or FPS alone.
 
 See the [Benchmark Observatory](../../dashboard/) for interactive reports.
+
+## Tracking protocol extensions
+
+The reproducible seeded synthetic stress test (20 seeds) includes missed observations, false regions and location noise with known identities. Its identity-agreement F1 is a global matching diagnostic penalizing misses and false observations; it is not an official MOTChallenge metric. The real-video experiment remains unlabeled and does not establish accuracy.
+
+```sh
+python projects/tracking-lab/stress_test.py --report results/tracking.json
+```
+
+For an independently acquired, authorized MOTChallenge detection file, export predictions in standard MOT format (one-based frame, track ID, x/y/width/height, confidence and placeholders):
+
+```sh
+python projects/tracking-lab/mot_export.py /path/to/det.txt --frames 600 --method kalman --out results/MOT17-XX.txt
+```
+
+Set the actual frame count and detection confidence threshold for your sequence. Run [TrackEval's official evaluator](https://github.com/JonathonLuiten/TrackEval/blob/master/docs/MOTChallenge-Official/Readme.md) with the appropriate ground truth and dataset configuration. Neither official MOTChallenge nor KITTI scores have been measured by this repository's automated workflow.

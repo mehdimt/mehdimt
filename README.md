@@ -27,14 +27,16 @@ New, reproducible **AI-assisted labs** demonstrate core engineering techniques a
 
 | Project | Focus | Stack |
 | :--- | :--- | :--- |
-| [Multi-object Tracking Lab](projects/tracking-lab/) | Greedy, velocity and Kalman association; real video and optional KITTI diagnostics | Python |
-| [Visual Product Search Lab](projects/visual-search-lab/) | Fashion-MNIST retrieval, pixel, gradient and supervised ridge embeddings | Python |
-| [Ranking & Retrieval Lab](projects/ranking-lab/) | MovieLens 100K, CF, hybrid and SVD; random and chronological holdouts | Python · NumPy · Node.js |
-| [Business Analytics Lab](projects/business-analytics-lab/) | UCI Online Retail, revenue, returns, cohorts and customer segmentation | Python · SQLite · openpyxl |
+| [Multi-object Tracking Lab](projects/tracking-lab/) | Greedy, velocity, Kalman; public-video benchmark, synthetic stress test, MOT export | Python |
+| [Visual Product Search Lab](projects/visual-search-lab/) | Fashion-MNIST retrieval; classical, ridge and trained CNN embeddings | Python · PyTorch · NumPy |
+| [Ranking & Retrieval Lab](projects/ranking-lab/) | MovieLens 100K; five ranking models, temporal and cold-start analysis | Python · NumPy · Node.js |
+| [Business Analytics Lab](projects/business-analytics-lab/) | UCI Online Retail; revenue, cohorts, segments and rolling-origin forecasts | Python · SQLite · openpyxl |
 
 [![Portfolio checks](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml/badge.svg)](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml)
 
-**[Benchmark Observatory](dashboard/)** — interactive report, read-only aggregate JSON API and Docker packaging. Download the generated standalone HTML report from the latest successful [CI run](https://github.com/mehdimt/mehdimt/actions). No fabricated metrics or public deployment claims.
+**[Benchmark Observatory](dashboard/)** · [Evaluation & verified results](EVALUATION.md) · [Data sources](DATA_SOURCES.md) · [CNN model card](projects/visual-search-lab/MODEL_CARD.md)
+
+Interactive aggregate reports, real retrieval examples, training history, API, Docker and browser acceptance. Download the generated standalone HTML and screenshots from the latest successful [CI run](https://github.com/mehdimt/mehdimt/actions). The benchmark notes identify the exact verified checkpoint and distinguish prior results from new experiments.
 
 ### Research & professional work
 

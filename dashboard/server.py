@@ -31,7 +31,7 @@ def make_handler(root):
             self.send_header("Content-Length",str(len(payload)))
             self.send_header("X-Content-Type-Options","nosniff")
             self.send_header("Cache-Control","no-store")
-            self.send_header("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
+            self.send_header("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; frame-ancestors 'none'")
             self.end_headers()
             self.wfile.write(payload)
 

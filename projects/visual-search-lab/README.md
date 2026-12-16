@@ -44,3 +44,17 @@ Run from repository root. This is a classical feature baseline; learned embeddin
 The extended benchmark fits a regularized linear class-score embedding on 20,000 training images (2,000 per class), disjoint from the 10,000 gallery images and 1,000 test queries. Fixed alpha=10, seed 44. It uses training category labels and therefore is a supervised category retrieval baseline, not a generic semantic or deep embedding.
 
 See the [Benchmark Observatory](../../dashboard/) for interactive reports.
+
+## Deep learning: trained CNN and retrieval examples
+
+The CNN is trained from scratch, on CPU, using PyTorch and Fashion-MNIST. It has two convolutional blocks and a 64-dimensional embedding. The 20,000-image fitting pool used in the linear baseline is divided into 18,000 training and 2,000 validation images; the checkpoint with the lowest validation loss is selected. Gallery and held-out queries are unchanged (10,000 / 1,000). The test query labels are used only for evaluation. Five fixed epochs, AdamW, seed 46, CPU deterministic algorithms. The model learns class labels; it is not CLIP, a general-purpose product embedding, or exact-SKU search.
+
+```sh
+python -m pip install -r requirements-benchmarks.txt
+python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+python tools/dataio.py fashion --out data/fashion
+python projects/visual-search-lab/fashion_benchmark.py data/fashion --out results/fashion.json
+python projects/visual-search-lab/deep_retrieval.py data/fashion --report results/fashion.json
+```
+
+The report includes validation history, training time, parameter count, held-out classification accuracy and retrieval metrics, plus one preselected query per category with its five actual nearest gallery images. Images: Fashion-MNIST, copyright 2017 Zalando SE, MIT license; [dataset and license](https://github.com/zalandoresearch/fashion-mnist). Image examples are generated into CI artifacts, not checked into Git. Results depend on the tested environment. No claim of superiority until comparison results are measured.
