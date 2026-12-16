@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Exercise real trained image inference over HTTP, render and decode a local tracking clip, validate cold/warm recommendation profiles, add local digit inference, and expose purchase cohorts and noise robustness in the browser.
+- Keep the verified main checkpoint intact until pull-request checks pass.
+
+## Verified baseline — ad8e2d0
+
+All seven jobs passed on 2026-12-16, including 15 browser combinations and Docker runtime. See [CI evidence](https://github.com/mehdimt/mehdimt/actions/runs/49792709070).
+
+
 - Add local image inference HTTP API, train-only new-profile recommendation CLI, spiking noise/dropout evaluation, tracking aggregate CSV and cohort CSV, with automated tests.
 
 - Pin Ubuntu 24.04 for Playwright compatibility; preserve browser acceptance.

@@ -50,17 +50,19 @@ jobs:
               python projects/tracking-lab/video_benchmark.py data/video/vtest.avi --out results/tracking.json
               python projects/tracking-lab/stress_test.py --report results/tracking.json
               python projects/tracking-lab/diagnostics.py results/tracking.json --out results/tracking-diagnostics.csv
+              python projects/tracking-lab/visualize.py data/video/vtest.avi --out /tmp/portfolio-tracking-preview.avi --frames 60 > results/render-check.json
+              rm /tmp/portfolio-tracking-preview.avi
               cp data/video/manifest.json results/manifest.json ;;
             visual-search-lab)
               python tools/dataio.py fashion --out data/fashion
               python projects/visual-search-lab/fashion_benchmark.py data/fashion --out results/fashion.json
               python projects/visual-search-lab/deep_retrieval.py data/fashion --report results/fashion.json --bundle vision-model
+              python projects/visual-search-lab/check_live_api.py vision-model data/fashion --report results/fashion.json
               cp data/fashion/manifest.json results/manifest.json ;;
             ranking-lab)
               python tools/dataio.py movielens --out data/movielens
               python projects/ranking-lab/movielens_benchmark.py data/movielens/ml-100k.zip --out results/ranking.json
-              python projects/ranking-lab/recommend_movies.py data/movielens/ml-100k.zip --liked 1 50 --k 5 > /tmp/recommendation-demo.json
-              python -c 'import json; r=json.load(open("/tmp/recommendation-demo.json"))["recommendations"]; assert len(r)==5 and all(x["movie_id"] not in (1,50) for x in r)'
+              python projects/ranking-lab/test_profile_real.py data/movielens/ml-100k.zip --report results/ranking.json
               cp data/movielens/manifest.json results/manifest.json ;;
             business-analytics-lab)
               python tools/dataio.py retail --out data/retail
@@ -140,6 +142,7 @@ jobs:
       - run: python -m unittest discover -s projects/spiking-learning-lab -v
       - run: python projects/spiking-learning-lab/experiment.py --out results/spiking.json
       - run: python projects/spiking-learning-lab/robustness.py --report results/spiking.json
+      - run: python projects/spiking-learning-lab/inference.py
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-spiking-learning

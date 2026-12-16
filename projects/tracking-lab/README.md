@@ -83,3 +83,7 @@ The stress test additionally reports sensitivity at 0%, 15% and 30% observation 
 ## Practical workflow
 
 Run `python projects/tracking-lab/diagnostics.py results/tracking.json --out results/tracking-diagnostics.csv` for aggregate method comparisons. Reject reports where methods have unequal detection counts; report association latency per region without publishing video or track-level records. This is not a detection-accuracy benchmark.
+
+## Release acceptance extensions
+
+For a local, non-published motion-region visualization: `python projects/tracking-lab/visualize.py data/video/vtest.avi --out results/preview.avi --frames 60`. The program reads back the MJPEG output and checks the frame count. Use only video you are authorized to process. CI deletes its rendered clip and retains only aggregate validation metadata.

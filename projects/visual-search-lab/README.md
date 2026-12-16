@@ -70,3 +70,7 @@ The CI trains the CNN, exports a versioned numeric NPZ model and gallery, reload
 ## Practical workflow
 
 Run `python projects/visual-search-lab/inference_api.py vision-model` for a loopback-only JSON API. POST `/v1/search` with `pixels` (784 integers 0–255) and optional `k` (1–20); GET `/healthz`. The service loads the trusted bundle once, bounds request size and validates pixel types. Tests cover the HTTP contract; model inference is independently verified by the training workflow. Local demo only; not production authentication or arbitrary-photo retrieval.
+
+## Release acceptance extensions
+
+`check_live_api.py vision-model data/fashion --report results/fashion.json` exercises the HTTP API with the actual reloaded model and a real held-out query, verifies the same results as direct inference, and rejects invalid pixels. This complements the mocked HTTP contract tests.

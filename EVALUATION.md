@@ -34,3 +34,7 @@ The CNN, adaptive ranking, stress test, forecasting and browser acceptance are s
 ## Checkpoint 994775f
 
 [CI run 49792145639](https://github.com/mehdimt/mehdimt/actions/runs/49792145639): all five public-data jobs and JavaScript checks passed, including the trained model bundle. Chromium passed 15 project/viewport combinations and real image rendering. Docker built successfully, but the first health request received a connection reset during startup; the runtime smoke test did not pass. The follow-up adds bounded readiness retries and container logs. The full workflow must pass before a release is verified.
+
+## Verified checkpoint ad8e2d0 (2026-12-16)
+
+[Run 49792709070](https://github.com/mehdimt/mehdimt/actions/runs/49792709070) passed all seven jobs, including the five real-data experiments, JavaScript checks, 15 Chromium project/viewport combinations and the running Docker container's health and five-report API checks. No failed test was removed. CNN precision@10 was 0.8337. On overlapping digit holdouts, broad features achieved 0.96933 clean / 0.92356 noisy / 0.83867 pixel-dropout accuracy, and the LIF hybrid achieved 0.96711 / 0.93422 / 0.81467 respectively. These are condition-specific results, not evidence of universal superiority or hardware efficiency.

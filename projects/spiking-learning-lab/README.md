@@ -37,3 +37,7 @@ An additional LIF-only ablation uses the 128 spike-rate features without raw pix
 ## Practical workflow
 
 Run `python projects/spiking-learning-lab/robustness.py --report results/spiking.json` for held-out Gaussian noise (sigma 0.15) and 20% random pixel dropout. Fit on clean training data only, compare all four methods on identical perturbed samples over the same five fixed splits. Descriptive robustness results, not hardware or energy evidence.
+
+## Release acceptance extensions
+
+`python projects/spiking-learning-lab/inference.py --method hybrid` runs the classifier on the first held-out digit; pass `--image` with a JSON 8×8 pixel array in [0,16] for a local query. Decision scores are not probabilities. This retrains a fixed-seed baseline on the training subset.

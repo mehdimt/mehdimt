@@ -66,3 +66,7 @@ Run `python projects/business-analytics-lab/reconcile.py --report results/retail
 ## Practical workflow
 
 Run `python projects/business-analytics-lab/cohort_export.py results/retail.json --out results/cohorts.csv` for observed cohort rates at every elapsed month up to the dataset end. Missing activity within observed months is zero; future months are excluded and boundary months flagged. Rates use the rounded source aggregate; individual records are not exported.
+
+## Release acceptance extensions
+
+The shared dashboard now includes a selectable observed cohort table through the last dataset month, zero observed activity when absent, and no fabricated future rates. Boundary months may be partial.

@@ -33,7 +33,7 @@ New, reproducible **AI-assisted labs** demonstrate core engineering techniques a
 | [Ranking & Retrieval Lab](projects/ranking-lab/) | MovieLens 100K; six ranking models including BPR; temporal and cold-start analysis | Python · NumPy · Node.js |
 | [Business Analytics Lab](projects/business-analytics-lab/) | UCI Online Retail; revenue, cohorts, segments and rolling-origin forecasts | Python · SQLite · openpyxl |
 
-[![Portfolio checks](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml/badge.svg)](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml)
+[![Portfolio checks](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml/badge.svg?branch=main)](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml)
 
 **[Benchmark Observatory](dashboard/)** · [Evaluation & verified results](EVALUATION.md) · [Data sources](DATA_SOURCES.md) · [CNN model card](projects/visual-search-lab/MODEL_CARD.md)
 
@@ -48,21 +48,18 @@ Interactive aggregate reports, real retrieval examples, training history, API, D
 
 Explore the [personal website](https://mehditalebi.com/) for the broader portfolio and research background.
 
-## Engineering evidence
+## Verified engineering evidence
 
-[Verified results and limitations](EVALUATION.md) · [Data provenance](DATA_SOURCES.md) · [Model card](projects/visual-search-lab/MODEL_CARD.md)
-
-**Measured historical results:** CNN retrieval precision@10 83.37% on Fashion-MNIST; 541,909 real retail rows; synthetic Kalman identity-agreement F1 0.8747 (not official MOT accuracy). The CNN and tracking figures are from individually successful jobs of a partial run, not an entirely green workflow.
-
-## Measured results
-
-| Study | Verified historical result |
+| Study | Measured result |
 | :--- | :--- |
-| Visual retrieval | CNN precision@10 83.37% (Fashion-MNIST) |
-| Spiking learning | Broad features 96.93%; LIF hybrid 96.71% mean accuracy |
-| Retail analytics | 541,909 input transactions |
+| Visual search | CNN precision@10 **83.37%** on Fashion-MNIST |
+| Spiking learning | Broad features **96.93%**, LIF hybrid **96.71%** mean clean accuracy |
+| Retail analytics | **541,909** real input transactions |
+| Tracking | **0.8747** synthetic Kalman identity-agreement F1 (not official MOT accuracy) |
 
-[Evaluation evidence and limitations](EVALUATION.md). These are measured results from successful individual jobs, not an assertion that the entire latest CI passed.
+[Verified baseline: all seven CI jobs passed](https://github.com/mehdimt/mehdimt/actions/runs/49792709070) · [Evaluation protocols and limitations](EVALUATION.md) · [Reproduction guide](REPRODUCE.md)
+
+The historical baseline is explicitly linked; the badge above reflects the current main branch. All experiments use public data and are separate from previous research and confidential commercial work.
 
 ## Technical toolkit
 
