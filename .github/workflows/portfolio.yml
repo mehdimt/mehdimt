@@ -142,12 +142,15 @@ jobs:
         run: |
           python dashboard/evidence.py --results results --out portfolio-evidence.zip --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --digit artifacts/benchmark-spiking-learning/digit-demo.html
           python dashboard/check_package.py portfolio-evidence.zip
+          python dashboard/build_site.py portfolio-evidence.zip --out site --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+          python dashboard/check_site.py site
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-observatory
           path: |
             benchmark-report.html
             portfolio-evidence.zip
+            site/
             screenshots/
           if-no-files-found: error
           retention-days: 30

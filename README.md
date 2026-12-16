@@ -38,7 +38,7 @@ All figures are measured historical results with protocol-specific limitations. 
 - [Latest main branch CI](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml): generated HTML reports, screenshots and reusable model artifacts.
 - [CNN model card](projects/visual-search-lab/MODEL_CARD.md): intended use, validation and known limitations.
 
-The [verified evidence pack](https://github.com/mehdimt/mehdimt/actions/runs/49797649418) includes all five reports, offline HTML and a source-revision manifest. The observatory and offline digit demo can be run locally; artifact downloads may require a GitHub login. No public hosted inference endpoint is claimed.
+The [verified evidence pack](https://github.com/mehdimt/mehdimt/actions/runs/49797649418) includes all five reports, offline HTML and a source-revision manifest. The observatory and offline digit demo can be run locally; artifact downloads may require a GitHub login. No public hosted inference endpoint is claimed. [Static portfolio publishing guide](PUBLISH.md).
 
 ### Try a working demo
 
