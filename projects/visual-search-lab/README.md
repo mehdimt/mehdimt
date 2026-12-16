@@ -20,6 +20,7 @@ Python 3.12; see [shared setup](../../REPRODUCE.md).
 
 ```sh
 python -m pip install -r requirements-benchmarks.txt
+python -m pip install -r projects/visual-search-lab/requirements-semantic.txt
 python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
 python tools/dataio.py fashion --out data/fashion
 python projects/visual-search-lab/fashion_benchmark.py data/fashion --out results/fashion.json

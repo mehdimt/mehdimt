@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Export five independently importable project source snapshots with SHA-256 manifests, project-specific unit-check workflows and exact reproduction instructions.
+
 - Build a static portfolio landing page from verified evidence; test its navigation and offline demos; add an explicit, main-only Pages deployment workflow.
 
 - Add research-only frozen CLIP image/text retrieval and exact/HNSW FAISS evaluation, index unit tests, fixed-subset provenance and dashboard text-query examples.

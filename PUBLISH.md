@@ -17,3 +17,9 @@ The manual workflow validates that the source run succeeded on main for portfoli
 ## Local preview
 
 Download benchmark-observatory from the successful run. Its site folder is a static preview. Open index.html or use a local static HTTP server. The site includes benchmark reports, a trained offline digit demo and a downloadable evidence archive. The CNN image-upload service and MovieLens preference demo remain local-only.
+
+## Separate repositories and pinned projects
+
+The CI also exports five integrity-checked source ZIPs in `project-source-packs/` inside the benchmark-observatory artifact. Each has a source-revision manifest, project-specific README, exact reproduction instructions, required shared source files, and a dedicated unit-test workflow. The original source tree and commit history remain intact. No raw datasets or model weights are included.
+
+Create five empty repositories from the [GitHub new repository page](https://github.com/new), extract one source ZIP into each, commit the files and run the included checks. Review the intended code license and data terms before choosing a public license. Link the new repositories from the profile only after their actual creation and verification. Use Customize your pins on the GitHub profile to select them. The connected GitHub integration cannot create repositories or change profile pins, so the exports do not claim that these repositories already exist.
