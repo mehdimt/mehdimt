@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import ssl
+import certifi
 import time
 from urllib.request import urlopen, Request
 
@@ -29,6 +31,12 @@ def digest(path, algorithm="sha256"):
     return h.hexdigest()
 
 
+def tls_context():
+    context=ssl.create_default_context()
+    context.load_verify_locations(cafile=certifi.where())
+    return context
+
+
 def fetch(target, url, expected_md5=None):
     target = Path(target)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -39,7 +47,7 @@ def fetch(target, url, expected_md5=None):
                 with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as out:
                     temp = Path(out.name)
                     size = 0
-                    with urlopen(Request(url, headers={"User-Agent": "Reproducible-portfolio/1.0"}), timeout=90) as response:
+                    with urlopen(Request(url, headers={"User-Agent": "Reproducible-portfolio/1.0"}), timeout=90, context=tls_context()) as response:
                         while chunk := response.read(1024 * 1024):
                             size += len(chunk)
                             if size > 100 * 1024 * 1024:

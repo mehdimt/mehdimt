@@ -27,6 +27,7 @@ New, reproducible **AI-assisted labs** demonstrate core engineering techniques a
 
 | Project | Focus | Stack |
 | :--- | :--- | :--- |
+| [Spiking & Broad Learning Lab](projects/spiking-learning-lab/) | LIF dynamics, random feature maps and real digit classification | Python · scikit-learn · NumPy |
 | [Multi-object Tracking Lab](projects/tracking-lab/) | Greedy, velocity, Kalman; public-video benchmark, synthetic stress test, MOT export | Python |
 | [Visual Product Search Lab](projects/visual-search-lab/) | Fashion-MNIST retrieval; classical, ridge and trained CNN embeddings | Python · PyTorch · NumPy |
 | [Ranking & Retrieval Lab](projects/ranking-lab/) | MovieLens 100K; five ranking models, temporal and cold-start analysis | Python · NumPy · Node.js |

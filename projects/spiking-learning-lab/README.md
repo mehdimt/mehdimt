@@ -1,0 +1,31 @@
+# Spiking & Broad Learning Lab
+
+**Neuromorphic-inspired computing · Random-feature learning · Reproducible ML**
+
+A new AI-assisted experiment motivated by Mehdi Talebi's interest in SNN and broad learning. It is not a reproduction of his thesis, a published paper, or the original BLS algorithm.
+
+## Experiment
+Compare three fixed feature maps: raw pixels with ridge classification; broad random features with nonlinear enhancement nodes; and a leaky integrate-and-fire (LIF) reservoir with spike-rate and enhancement features. All maps feed the same ridge classifier. We use 1,797 real 8×8 handwritten digit images bundled with scikit-learn, derived from the UCI Optical Recognition dataset. Five fixed stratified 75/25 splits, no test-set tuning. Report accuracy, macro-F1, confusion matrices, mean and sample SD, runtime and firing rates. Splits overlap, so SD is descriptive rather than an independent-sample confidence interval.
+
+```mermaid
+flowchart LR
+ A[64 normalized pixels] --> B[Random projection]
+ B --> C[LIF dynamics: 24 steps]
+ C --> D[Spike rates]
+ D --> E[Nonlinear enhancement]
+ A --> F[Concatenate features]
+ D --> F
+ E --> F
+ F --> G[Ridge classifier]
+```
+
+## Run
+From repository root, Python 3.12:
+
+```sh
+python -m pip install -r projects/spiking-learning-lab/requirements.txt
+python -m unittest discover -s projects/spiking-learning-lab -v
+python projects/spiking-learning-lab/experiment.py --out results/spiking.json
+```
+
+Dataset and reference: [scikit-learn load_digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html), [UCI Optical Recognition](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits). No raw data redistribution. The bundled subset is resplit for this study; not the original UCI train/test protocol. No spike-timing learning, event camera, neuromorphic hardware, energy measurements, or original BLS reproduction. Accuracy is only reported after execution. Results are available in the CI artifact.

@@ -36,6 +36,8 @@ jobs:
       - name: Install CPU PyTorch
         if: matrix.project == 'visual-search-lab'
         run: pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify dataset TLS policy
+        run: python -m unittest discover -s tools -v
       - name: Run unit tests
         working-directory: projects/${{ matrix.project }}
         run: python -m unittest -v
@@ -105,3 +107,21 @@ jobs:
             screenshots/
           if-no-files-found: error
           retention-days: 30
+  spiking-learning:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r projects/spiking-learning-lab/requirements.txt
+      - run: python -m unittest discover -s projects/spiking-learning-lab -v
+      - run: python projects/spiking-learning-lab/experiment.py --out results/spiking.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spiking-learning-results
+          path: results/spiking.json
+          if-no-files-found: error
