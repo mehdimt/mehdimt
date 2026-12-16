@@ -30,13 +30,15 @@ All figures are measured historical results with protocol-specific limitations. 
 
 ### Explore the experiments
 
+[**Start here: project quickstart and downloadable evidence**](PROJECTS.md)
+
 [**Benchmark Observatory**](dashboard/) · [Reproduction guide](REPRODUCE.md) · [Evaluation evidence](EVALUATION.md) · [Data sources](DATA_SOURCES.md)
 
 - [Verified interactive demo checkpoint](https://github.com/mehdimt/mehdimt/actions/runs/49796801544): seven successful CI jobs, trained CNN browser inference, offline digit model and Python/JavaScript parity.
 - [Latest main branch CI](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml): generated HTML reports, screenshots and reusable model artifacts.
 - [CNN model card](projects/visual-search-lab/MODEL_CARD.md): intended use, validation and known limitations.
 
-The observatory and offline digit demo can be run locally; artifact downloads may require a GitHub login. No public hosted inference endpoint is claimed.
+The [verified evidence pack](https://github.com/mehdimt/mehdimt/actions/runs/49797649418) includes all five reports, offline HTML and a source-revision manifest. The observatory and offline digit demo can be run locally; artifact downloads may require a GitHub login. No public hosted inference endpoint is claimed.
 
 ## Research & professional work
 
