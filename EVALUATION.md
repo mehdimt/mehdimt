@@ -30,3 +30,7 @@ The CNN, adaptive ranking, stress test, forecasting and browser acceptance are s
 ## Checkpoint c0a6d45
 
 [CI run 49789598635](https://github.com/mehdimt/mehdimt/actions/runs/49789598635): five data projects and JavaScript checks passed. Observatory failed at Chromium installation on Ubuntu 26.04, not at model evaluation. Ubuntu 24.04 is now pinned. Spiking mean accuracy across five overlapping holdouts: raw ridge 94.40%, broad random features 96.93%, LIF hybrid 96.71%. No original BLS or hardware-energy claim.
+
+## Checkpoint 994775f
+
+[CI run 49792145639](https://github.com/mehdimt/mehdimt/actions/runs/49792145639): all five public-data jobs and JavaScript checks passed, including the trained model bundle. Chromium passed 15 project/viewport combinations and real image rendering. Docker built successfully, but the first health request received a connection reset during startup; the runtime smoke test did not pass. The follow-up adds bounded readiness retries and container logs. The full workflow must pass before a release is verified.

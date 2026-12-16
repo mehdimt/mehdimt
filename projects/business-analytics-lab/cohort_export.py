@@ -26,7 +26,7 @@ def rows(report):
             if not value.is_finite() or not 0<=value<=1:
                 raise ValueError("Invalid rate")
             yield {"cohort":start,"month_offset":offset,"cohort_size":count,"observed_active_share":str(value),
-                   "boundary_month":offset==max_offset or start==report["monthly"][0]["month"]}
+                   "boundary_month":offset==max_offset or (offset==0 and start==report["monthly"][0]["month"])}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
