@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Consolidate all five project READMEs into consistent case-study guides, remove stale baseline-only descriptions, and add a reviewer quickstart.
+
 - Streamline the profile around five projects, measured evidence and verified demos. Add a portable evidence archive with source revision, run identity, hash manifest and exact allowlist checks.
 
 ## Verified interactive release — 3df3f05
