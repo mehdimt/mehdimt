@@ -78,3 +78,7 @@ The sixth model is a seeded BPR factorization (24 latent factors, 5 epochs, regu
 ## Practical workflow
 
 Run `python projects/ranking-lab/recommend_movies.py data/movielens/ml-100k.zip --liked 1 50 --exclude 100 --k 5` for recommendations for a newly specified profile using one-based MovieLens IDs. Train-only co-occurrence, genres and popularity; excluded and liked items cannot reappear. The CI checks actual MovieLens recommendations without publishing individual ratings or movie metadata artifacts.
+
+## Release acceptance extensions
+
+The real-data profile acceptance check exercises cold and liked/excluded profiles, verifies unique recommendations, stable ordering, and repeatability; the report contains only acceptance metadata, not ratings.
