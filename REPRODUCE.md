@@ -1,6 +1,6 @@
 # Reproduce the engineering portfolio
 
-**Verified baseline:** [ad8e2d0, all seven CI jobs passed](https://github.com/mehdimt/mehdimt/actions/runs/49792709070). This guide also covers proposed enhancements; verify their own CI before treating them as released.
+**Verified interactive release:** [PR #3, all seven CI jobs passed](https://github.com/mehdimt/mehdimt/actions/runs/49796801544). Main merge 3df3f05 has identical source content.
 
 ## Setup
 
@@ -27,6 +27,10 @@ All input sources and terms are in [DATA_SOURCES.md](DATA_SOURCES.md). Download 
 ## Tests and reports
 
 Run Python unittest separately for each directory under projects (their local modules are not installed as one package). Use `node --test projects/ranking-lab/ranking.test.mjs` for JavaScript, and `python -m unittest discover -s dashboard -v` for the shared server/export. CI executes all actual experiments, browser acceptance and Docker runtime. See the [workflow](.github/workflows/portfolio.yml) for exact commands. Download the generated HTML, model bundle and aggregate reports from the latest successful run's Artifacts section while available; downloading may require a GitHub login. They are not a hosted public demo.
+
+## Portable evidence pack
+
+The observatory job generates `portfolio-evidence.zip` with five aggregate reports, standalone report HTML, offline digit demo and a manifest of SHA-256 hashes and CI revision. No raw test fixtures, video, individual ratings or customer IDs are included. Verify the run conclusion before using a pack as release evidence. Download from the `benchmark-observatory` artifact when available.
 
 ## Release boundary
 

@@ -38,3 +38,7 @@ The CNN, adaptive ranking, stress test, forecasting and browser acceptance are s
 ## Verified checkpoint ad8e2d0 (2026-12-16)
 
 [Run 49792709070](https://github.com/mehdimt/mehdimt/actions/runs/49792709070) passed all seven jobs, including the five real-data experiments, JavaScript checks, 15 Chromium project/viewport combinations and the running Docker container's health and five-report API checks. No failed test was removed. CNN precision@10 was 0.8337. On overlapping digit holdouts, broad features achieved 0.96933 clean / 0.92356 noisy / 0.83867 pixel-dropout accuracy, and the LIF hybrid achieved 0.96711 / 0.93422 / 0.81467 respectively. These are condition-specific results, not evidence of universal superiority or hardware efficiency.
+
+## Verified interactive release — PR #3
+
+[CI run 49796801544](https://github.com/mehdimt/mehdimt/actions/runs/49796801544) passed all seven jobs. Main merge 3df3f05 has the identical source tree. The actual trained CNN handled browser uploads at 390 and 1440 pixels; 19 visual-search unit tests passed. The exported LIF hybrid matched Python predictions and decision scores on 450 held-out images, and its offline browser interface passed acceptance. Previous evaluation [run 49795835821](https://github.com/mehdimt/mehdimt/actions/runs/49795835821) established a CNN precision improvement of 0.0627 with conditional paired bootstrap interval [0.0515975, 0.0751]. These are fixed-protocol results, not external-validation or hardware-energy claims.
