@@ -21,14 +21,27 @@ I work across applied AI, machine learning, computer vision and software enginee
 | **Software engineering** | React, Python, TypeScript, APIs, relational databases, testing and production web systems |
 | **Business technology** | Customer intelligence, commerce, workflow automation, enterprise software and analytics |
 
-## Portfolio
+## Engineering portfolio
 
-| Work | What you can explore |
-| :--- | :--- |
-| [**Ranking & retrieval lab**](projects/ranking-lab/) | A new, runnable AI-assisted example of content-based retrieval with deterministic ranking, offline metrics and tests. Synthetic data only. |
-| [**Machine learning notebooks**](https://github.com/mehdimt/machine_learning_with_python_jadi) | Educational notebooks and course resources covering regression, classification, clustering and recommender systems. Not original research. |
-| [**Research & applied AI**](https://mehditalebi.com/) | Personal portfolio covering computer vision, perception and applied AI interests. |
-| **Enterprise systems** | Professional work on private business applications, customer intelligence, analytics and operational workflows. Source code and customer information remain confidential. |
+New, reproducible **AI-assisted labs** demonstrate core engineering techniques aligned with my research and applied AI interests. They use synthetic inputs, document their limitations, and include automated tests. They are separate from my past research and professional project history.
+
+| Project | Focus | Stack |
+| :--- | :--- | :--- |
+| [Multi-object Tracking Lab](projects/tracking-lab/) | IoU matching, identity continuity, track lifecycle | Python |
+| [Visual Product Search Lab](projects/visual-search-lab/) | RGB feature extraction, spatial histograms, similarity ranking | Python |
+| [Ranking & Retrieval Lab](projects/ranking-lab/) | Content-based ranking, precision, recall and nDCG | JavaScript · Node.js |
+| [Business Analytics Lab](projects/business-analytics-lab/) | SQL aggregation, currency separation, exact minor-unit arithmetic | Python · SQLite |
+
+[![Portfolio checks](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml/badge.svg)](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml)
+
+### Research & professional work
+
+- **Intelligent perception:** multi-object tracking, autonomous-driving perception, SNN + BLS and KITTI-related research interests.
+- **Applied AI:** recommendation, ranking, personalization, visual similarity search and intelligent product discovery.
+- **Enterprise technology:** AI-enabled business applications, customer intelligence, analytics and workflow automation. Commercial implementations remain private.
+- **Educational resources:** [Machine Learning with Python notebooks](https://github.com/mehdimt/machine_learning_with_python_jadi), with original course attribution.
+
+Explore the [personal website](https://mehditalebi.com/) for the broader portfolio and research background.
 
 ## Technical toolkit
 

@@ -15,3 +15,25 @@ jobs:
           node-version: '24'
       - run: node --test projects/ranking-lab/ranking.test.mjs
       - run: node projects/ranking-lab/demo.mjs
+  python-labs:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [tracking-lab, visual-search-lab, business-analytics-lab]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run unit tests
+        working-directory: projects/${{ matrix.project }}
+        run: python -m unittest -v
+      - name: Run example
+        working-directory: projects/${{ matrix.project }}
+        run: |
+          case "${{ matrix.project }}" in
+            tracking-lab) python tracker.py ;;
+            visual-search-lab) python search.py ;;
+            business-analytics-lab) python analytics.py ;;
+          esac
