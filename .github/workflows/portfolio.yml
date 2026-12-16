@@ -73,6 +73,12 @@ jobs:
               python projects/business-analytics-lab/cohort_export.py results/retail.json --out results/cohorts.csv
               cp data/retail/manifest.json results/manifest.json ;;
           esac
+      - name: Browser recommendation acceptance
+        if: matrix.project == 'ranking-lab'
+        run: |
+          pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+          python projects/ranking-lab/check_profile_browser.py data/movielens/ml-100k.zip --report results/ranking.json
       - name: Browser inference acceptance
         if: matrix.project == 'visual-search-lab'
         run: |

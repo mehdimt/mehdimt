@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a local real-MovieLens recommendation API and responsive catalog/preference interface, strict request validation, unit tests, real-data HTTP/browser parity checks, and direct demo navigation in the profile.
+
 - Consolidate all five project READMEs into consistent case-study guides, remove stale baseline-only descriptions, and add a reviewer quickstart.
 
 - Streamline the profile around five projects, measured evidence and verified demos. Add a portable evidence archive with source revision, run identity, hash manifest and exact allowlist checks.

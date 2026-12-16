@@ -22,7 +22,7 @@ Five AI-assisted, reproducible public-data labs, distinct from my previous acade
 | :--- | :--- | :--- |
 | [Deep Visual Search](projects/visual-search-lab/) | PyTorch CNN, reusable embeddings, HTTP inference and local image-upload UI | **83.37%** precision@10; 6.27 pp above pixel baseline |
 | [Spiking & Broad Learning](projects/spiking-learning-lab/) | LIF dynamics, ablation, noise robustness, offline JavaScript inference | **96.71%** hybrid mean accuracy; parity on 450 held-out queries |
-| [Recommendation Engine](projects/ranking-lab/) | Six ranking methods, BPR, chronological evaluation, cold start and diversity | **100,000** MovieLens ratings; hybrid nDCG@10 0.4101 on u1 |
+| [Recommendation Engine](projects/ranking-lab/) | Six ranking methods, BPR, chronological evaluation, cold start, diversity and local browser demo | **100,000** MovieLens ratings; hybrid nDCG@10 0.4101 on u1 |
 | [Multi-object Tracking](projects/tracking-lab/) | OpenCV, Kalman filtering, association, lifecycle and MOT export | **250** real video frames; synthetic identity agreement F1 0.8747 |
 | [Retail Business Intelligence](projects/business-analytics-lab/) | Exact monetary reconciliation, RFM, cohorts and rolling forecasts | **541,909** real input transactions |
 
@@ -39,6 +39,15 @@ All figures are measured historical results with protocol-specific limitations. 
 - [CNN model card](projects/visual-search-lab/MODEL_CARD.md): intended use, validation and known limitations.
 
 The [verified evidence pack](https://github.com/mehdimt/mehdimt/actions/runs/49797649418) includes all five reports, offline HTML and a source-revision manifest. The observatory and offline digit demo can be run locally; artifact downloads may require a GitHub login. No public hosted inference endpoint is claimed.
+
+### Try a working demo
+
+| Demo | How to run |
+| :--- | :--- |
+| [Image search](projects/visual-search-lab/#try-the-project) | Local CNN service and PNG upload |
+| [Digit recognition](projects/spiking-learning-lab/#try-the-project) | Standalone offline HTML, no Python at inference time |
+| [Movie recommendations](projects/ranking-lab/#interactive-recommendation-demo) | Local title search, preferences and ranked results |
+| [Benchmark observatory](PROJECTS.md) | Download the verified evidence archive and open its reports |
 
 ## Research & professional work
 

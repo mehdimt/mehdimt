@@ -2,7 +2,7 @@
 
 **Personalization · BPR · Matrix factorization · Offline evaluation**
 
-An AI-assisted real-interaction recommendation study with six train-only ranking methods and a practical new-profile CLI.
+An AI-assisted real-interaction recommendation study with six train-only ranking methods and a practical new-profile CLI and local browser interface.
 
 [Verified interactive release](https://github.com/mehdimt/mehdimt/actions/runs/49796801544) · [Evaluation](../../EVALUATION.md) · [Data sources](../../DATA_SOURCES.md) · [All projects](../../README.md)
 
@@ -31,6 +31,10 @@ python -m unittest discover -s projects/ranking-lab -v
 
 The CLI accepts one-based movie IDs. Empty preferences fall back to popularity. Liked and excluded movies cannot reappear. Real-data acceptance checks uniqueness, ordering, exclusion and repeatability.
 
+## Interactive recommendation demo
+
+Run `python projects/ranking-lab/profile_api.py data/movielens/ml-100k.zip` and open http://127.0.0.1:8002/. Search the local catalog by title, add liked/excluded movies, choose the result count and request recommendations. No preference storage or network data transfer; all catalog metadata is loaded from the locally obtained MovieLens archive. The browser test checks cold-start, personalized results against direct ranking, invalid inputs, and mobile/desktop layout.
+
 ## Implementation
 
 | File | Role |
@@ -39,6 +43,8 @@ The CLI accepts one-based movie IDs. Empty preferences fall back to popularity. 
 | [bpr.py](bpr.py) | Pairwise factorization |
 | [exposure.py](exposure.py) | Novelty and diversity |
 | [recommend_movies.py](recommend_movies.py) | New-profile recommendations |
+| [profile_api.py](profile_api.py) | Loopback-only recommendation API |
+| [profile_ui.html](profile_ui.html) | Interactive catalog and preference editor |
 | [ranking.mjs](ranking.mjs) | Original synthetic JavaScript baseline |
 
 ## Limitations and attribution
