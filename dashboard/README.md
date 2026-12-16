@@ -28,3 +28,7 @@ python dashboard/export.py --results results --out benchmark-report.html
 ```
 
 Open the HTML locally; no server or CDN is required. CI assembles and uploads the standalone report after all data experiments succeed. It provides selectable metric charts, exact retail totals in tables, and the complete generated aggregate JSON. Timings depend on runner hardware. This is not a hosted online deployment.
+
+## Acceptance coverage
+
+CI checks real generated reports in Chromium at 1440, 390 and 320 CSS pixels, with light and dark themes. It selects the recommendation metric and spiking macro-F1, checks the actual retrieval images, detects page errors and horizontal overflow, and runs a container HTTP smoke test against all five reports. A passing run is required for verification.

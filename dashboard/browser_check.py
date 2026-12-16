@@ -12,8 +12,8 @@ if __name__=="__main__":
     a.out.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
-        for width,height,name in [(1440,960,"desktop"),(390,844,"mobile")]:
-            page=browser.new_page(viewport={"width":width,"height":height},color_scheme="dark")
+        for width,height,name in [(1440,960,"desktop"),(390,844,"mobile"),(320,800,"narrow")]:
+            page=browser.new_page(viewport={"width":width,"height":height},color_scheme="light" if name=="narrow" else "dark")
             errors=[]
             page.on("pageerror",lambda e: errors.append(str(e)))
             page.goto(a.html.resolve().as_uri())
@@ -28,10 +28,18 @@ if __name__=="__main__":
                     assert images.count()==6
                     page.wait_for_function("Array.from(document.querySelectorAll('.gallery img')).every(i=>i.complete&&i.naturalWidth>0)")
                 if tab=="Recommendation":
-                    page.get_by_label("Metric",exact=True).first.select_option("ndcg_at_k")
+                    chart=page.locator(".panel").filter(has=page.get_by_role("heading",name="Method comparison",exact=True))
+                    metric=chart.get_by_role("combobox",name="Metric",exact=True)
+                    metric.select_option("ndcg_at_k")
+                    assert metric.input_value()=="ndcg_at_k"
+                    assert chart.locator(".bar").count()==6
+                if tab=="Spiking learning":
+                    metric=page.locator(".panel").filter(has=page.get_by_role("heading",name="Method comparison",exact=True)).get_by_role("combobox",name="Metric",exact=True)
+                    metric.select_option("macro_f1_mean")
+                    assert metric.input_value()=="macro_f1_mean"
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1"),f"Overflow {name}/{tab}"
                 assert not errors,errors
                 page.screenshot(path=str(a.out/f"{name}-{tab.lower().replace(' ','-')}.png"),full_page=True)
             page.close()
         browser.close()
-    print("Verified 10 project/viewport combinations and real image rendering")
+    print("Verified 15 project/viewport combinations and real image rendering")
