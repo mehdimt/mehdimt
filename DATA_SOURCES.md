@@ -13,3 +13,5 @@ These AI-assisted portfolio experiments are distinct from previous academic work
 Spiking learning: [scikit-learn load_digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html), 1,797 samples derived from [UCI Optical Recognition](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits). Bundled data, fixed stratified holdouts, aggregate results and trained demo only; raw test fixtures are not published.
 
 Use the pinned direct dependencies in `requirements-benchmarks.txt`. Results are CPU measurements on the stated runner, not production SLAs. All benchmark methods and metrics have explicit limitations in the project READMEs.
+
+Semantic search extension: frozen [OpenAI CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32) at revision `be35e1cf6ab51bb4daa2b1db53e9f543d4544b47`, safetensors only; research evaluation, no model weight redistribution. Fixed Fashion-MNIST subset separate from CNN benchmark.

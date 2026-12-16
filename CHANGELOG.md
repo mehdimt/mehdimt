@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Export five independently importable project source snapshots with SHA-256 manifests, project-specific unit-check workflows and exact reproduction instructions.
+
+- Build a static portfolio landing page from verified evidence; test its navigation and offline demos; add an explicit, main-only Pages deployment workflow.
+
+- Add research-only frozen CLIP image/text retrieval and exact/HNSW FAISS evaluation, index unit tests, fixed-subset provenance and dashboard text-query examples.
+
 - Add a local real-MovieLens recommendation API and responsive catalog/preference interface, strict request validation, unit tests, real-data HTTP/browser parity checks, and direct demo navigation in the profile.
 
 - Consolidate all five project READMEs into consistent case-study guides, remove stale baseline-only descriptions, and add a reviewer quickstart.

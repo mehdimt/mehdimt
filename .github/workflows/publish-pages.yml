@@ -1,0 +1,55 @@
+name: Publish verified portfolio site
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Portfolio checks run ID on main
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source run is successful on main
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > /tmp/verified-run.json
+          python -c 'import json,os; r=json.load(open("/tmp/verified-run.json")); assert r["conclusion"]=="success" and r["status"]=="completed" and r["head_branch"]=="main" and r["event"]=="push" and r["path"]==".github/workflows/portfolio.yml" and r["head_repository"]["full_name"]==os.environ["GITHUB_REPOSITORY"]; print("commit="+r["head_sha"])' >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: benchmark-observatory
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+          path: downloaded
+      - name: Rebuild from verified evidence
+        env:
+          SOURCE_COMMIT: ${{ steps.source.outputs.commit }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: python dashboard/build_site.py downloaded/portfolio-evidence.zip --out site --commit "$SOURCE_COMMIT" --run-id "$RUN_ID"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

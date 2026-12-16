@@ -20,6 +20,7 @@ Python 3.12; see [shared setup](../../REPRODUCE.md).
 
 ```sh
 python -m pip install -r requirements-benchmarks.txt
+python -m pip install -r projects/visual-search-lab/requirements-semantic.txt
 python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
 python tools/dataio.py fashion --out data/fashion
 python projects/visual-search-lab/fashion_benchmark.py data/fashion --out results/fashion.json
@@ -47,4 +48,8 @@ Open http://127.0.0.1:8001/ and upload a 28 × 28 PNG. CLI: `python projects/vis
 
 ## Limitations and attribution
 
-Fashion-MNIST (Zalando SE, 2017, MIT). Category relevance is not exact SKU matching. The 28 × 28 grayscale domain does not validate arbitrary photos, CLIP or FAISS. The paired interval is conditional on the fixed model and gallery. Only load trusted CI bundles; hashes detect corruption, not malicious authorship. The original [synthetic color baseline](search.py) remains available; [its illustration](example.svg) is not a CNN output. No private catalog is used.
+Fashion-MNIST (Zalando SE, 2017, MIT). Category relevance is not exact SKU matching. The 28 × 28 grayscale domain does not validate arbitrary photos or production search. The paired interval is conditional on the fixed model and gallery. Only load trusted CI bundles; hashes detect corruption, not malicious authorship. The original [synthetic color baseline](search.py) remains available; [its illustration](example.svg) is not a CNN output. No private catalog is used.
+
+## CLIP and FAISS research extension
+
+Install `requirements-semantic.txt` after the existing CPU PyTorch environment. Run `python projects/visual-search-lab/clip_benchmark.py data/fashion --report results/fashion.json`. Frozen OpenAI CLIP ViT-B/32 is loaded from a pinned safetensors revision, no remote code. A distinct balanced 1,000-image gallery and 200 independent test queries compare pixel cosine, exact FAISS inner-product and HNSW approximate retrieval; 10 fixed English prompts test text-to-image retrieval. Report precision and exact-neighbor overlap, exact cosine parity and runner-specific latency. No new scores are claimed before CI. [Model card](https://huggingface.co/openai/clip-vit-base-patch32), [pinned revision](https://huggingface.co/openai/clip-vit-base-patch32/tree/be35e1cf6ab51bb4daa2b1db53e9f543d4544b47). Research-only benchmark, not public CLIP inference or generic product search.
