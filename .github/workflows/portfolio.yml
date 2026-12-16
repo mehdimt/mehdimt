@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   ranking-lab:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,7 +16,7 @@ jobs:
       - run: node --test projects/ranking-lab/ranking.test.mjs
       - run: node projects/ranking-lab/demo.mjs
   public-data:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -74,7 +74,7 @@ jobs:
           retention-days: 30
   observatory:
     needs: [public-data, ranking-lab]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -109,7 +109,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   spiking-learning:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       OPENBLAS_NUM_THREADS: '2'
       OMP_NUM_THREADS: '2'
