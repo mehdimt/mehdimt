@@ -27,12 +27,14 @@ New, reproducible **AI-assisted labs** demonstrate core engineering techniques a
 
 | Project | Focus | Stack |
 | :--- | :--- | :--- |
-| [Multi-object Tracking Lab](projects/tracking-lab/) | IoU and velocity assignment, OpenCV video processing, optional KITTI label diagnostics | Python |
-| [Visual Product Search Lab](projects/visual-search-lab/) | Fashion-MNIST retrieval, pixel and gradient baselines | Python |
-| [Ranking & Retrieval Lab](projects/ranking-lab/) | MovieLens 100K, popularity, collaborative filtering and hybrid ranking | Python · NumPy · Node.js |
-| [Business Analytics Lab](projects/business-analytics-lab/) | UCI Online Retail, revenue, returns, cohort retention and exact arithmetic | Python · SQLite · openpyxl |
+| [Multi-object Tracking Lab](projects/tracking-lab/) | Greedy, velocity and Kalman association; real video and optional KITTI diagnostics | Python |
+| [Visual Product Search Lab](projects/visual-search-lab/) | Fashion-MNIST retrieval, pixel, gradient and supervised ridge embeddings | Python |
+| [Ranking & Retrieval Lab](projects/ranking-lab/) | MovieLens 100K, CF, hybrid and SVD; random and chronological holdouts | Python · NumPy · Node.js |
+| [Business Analytics Lab](projects/business-analytics-lab/) | UCI Online Retail, revenue, returns, cohorts and customer segmentation | Python · SQLite · openpyxl |
 
 [![Portfolio checks](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml/badge.svg)](https://github.com/mehdimt/mehdimt/actions/workflows/portfolio.yml)
+
+**[Benchmark Observatory](dashboard/)** — interactive report, read-only aggregate JSON API and Docker packaging. Download the generated standalone HTML report from the latest successful [CI run](https://github.com/mehdimt/mehdimt/actions). No fabricated metrics or public deployment claims.
 
 ### Research & professional work
 

@@ -38,3 +38,9 @@ python projects/visual-search-lab/fashion_benchmark.py data/fashion --out result
 Run from repository root. This is a classical feature baseline; learned embeddings, product identity datasets, FAISS and a user-facing upload interface remain future extensions.
 
 [Data sources and reproducibility](../../DATA_SOURCES.md)
+
+## Extended experiment
+
+The extended benchmark fits a regularized linear class-score embedding on 20,000 training images (2,000 per class), disjoint from the 10,000 gallery images and 1,000 test queries. Fixed alpha=10, seed 44. It uses training category labels and therefore is a supervised category retrieval baseline, not a generic semantic or deep embedding.
+
+See the [Benchmark Observatory](../../dashboard/) for interactive reports.

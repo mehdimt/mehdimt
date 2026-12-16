@@ -28,3 +28,8 @@ class RetailTests(unittest.TestCase):
         self.assertEqual(r["data_quality"]["excluded_invalid"],2)
         self.assertEqual(r["data_quality"]["excluded_positive_cancellation"],1)
         self.assertEqual(r["monthly"],[])
+
+    def test_segments_reconcile(self):
+        r=analyze([row(),row("2",month=2),row("3",customer=2,month=2),row("4",customer=3,month=8)])
+        self.assertEqual(sum(x["customers"] for x in r["customer_segments"]),3)
+        self.assertEqual(r["segment_reference_date"],"2011-08-01")

@@ -56,3 +56,9 @@ python projects/ranking-lab/movielens_benchmark.py data/movielens/ml-100k.zip --
 Run from repository root. See [data terms](../../DATA_SOURCES.md); raw ratings are not committed.
 
 [Data sources and reproducibility](../../DATA_SOURCES.md)
+
+## Extended experiment
+
+The extended benchmark adds fixed-rank (32) truncated SVD over training positives and a separate global chronological 80% timestamp holdout. Equal cutoff timestamps are assigned to the future split. All methods are evaluated on each protocol with train-rated items excluded. The random split and temporal split are reported separately; no test-driven tuning.
+
+See the [Benchmark Observatory](../../dashboard/) for interactive reports.

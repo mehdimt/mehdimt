@@ -42,3 +42,9 @@ python projects/business-analytics-lab/retail_benchmark.py data/retail/online-re
 Run from repository root. Cohorts represent observed repeat purchasing, not verified acquisition or churn; offsets absent from the report have no observed active buyers. No cross-currency conversions.
 
 [Data sources and reproducibility](../../DATA_SOURCES.md)
+
+## Extended experiment
+
+The extended benchmark adds aggregate recency/frequency business-rule segments, anchored to the last observed sale date. Recent means at most 90 days since last purchase; repeat means two or more distinct sale invoices. Gross sales (not net CLV) are summarized by segment. No personal customer IDs are exported.
+
+See the [Benchmark Observatory](../../dashboard/) for interactive reports.

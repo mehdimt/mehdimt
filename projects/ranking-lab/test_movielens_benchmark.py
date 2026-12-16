@@ -19,9 +19,9 @@ class MovieLensTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate(self.train,[(0,0,5,1)],self.genres,2,3,4)
 
-    def test_three_methods_and_bounds(self):
+    def test_four_methods_and_bounds(self):
         r=evaluate(self.train,[(0,1,5,1),(2,3,5,1)],self.genres,2,3,4)
         self.assertEqual(r["evaluated_users"],2)
-        self.assertEqual(len(r["methods"]),3)
+        self.assertEqual(len(r["methods"]),4)
         for m in r["methods"].values():
             self.assertTrue(all(0<=v<=1.000001 for v in m.values()))

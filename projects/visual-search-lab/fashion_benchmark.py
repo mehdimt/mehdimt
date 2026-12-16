@@ -69,6 +69,22 @@ def evaluate(gallery, gallery_y, queries, query_y, k=10):
     return dict(zip(["precision_at_k", "recall_at_k", "map_at_k", "hit_rate_at_k"], map(float,result.mean(axis=0))))
 
 
+def fit_ridge_embedding(images, labels, alpha=10.0):
+    """Fit class-score features on a separate training subset, never on queries."""
+    x = images.reshape(len(images), -1).astype(np.float64)/255
+    mean = x.mean(axis=0)
+    x -= mean
+    classes = np.unique(labels)
+    y = (labels[:,None] == classes[None,:]).astype(np.float64)
+    bias = y.mean(axis=0)
+    gram = x.T@x + alpha*np.eye(x.shape[1])
+    weight = np.linalg.solve(gram,x.T@(y-bias))
+    def transform(images):
+        a=images.reshape(len(images),-1).astype(np.float64)/255
+        return normalize(((a-mean)@weight+bias).astype(np.float32))
+    return transform
+
+
 def run(data):
     train = read_idx(data/"train-images-idx3-ubyte.gz", 3)
     ty = read_idx(data/"train-labels-idx1-ubyte.gz", 1)
@@ -79,7 +95,17 @@ def run(data):
     gi, qi = sample(ty, 1000, 42), sample(qy, 100, 43)
     result = {"dataset": "Fashion-MNIST", "gallery": len(gi), "queries": len(qi), "k": 10,
               "seeds": [42,43], "relevance": "same garment category, not same SKU", "methods": {}}
-    for name, features in [("pixels_cosine", pixel_features), ("spatial_gradient_cosine", gradient_features)]:
+    # A separate 2,000/class fit subset, excluding gallery indices.
+    pool = np.setdiff1d(np.arange(len(train)),gi)
+    fi = pool[sample(ty[pool],2000,44)]
+    start = perf_counter()
+    ridge = fit_ridge_embedding(train[fi],ty[fi])
+    result["fit_images"] = len(fi)
+    result["ridge_alpha"] = 10.0
+    result["ridge_fit_seconds"] = perf_counter()-start
+    result["seeds"].append(44)
+    for name, features in [("pixels_cosine", pixel_features), ("spatial_gradient_cosine", gradient_features),
+                           ("supervised_ridge_scores",ridge)]:
         t = perf_counter()
         metrics = evaluate(features(train[gi]), ty[gi], features(test[qi]), qy[qi])
         metrics["elapsed_seconds"] = perf_counter()-t

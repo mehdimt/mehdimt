@@ -53,3 +53,9 @@ python projects/tracking-lab/kitti_association.py /path/to/label_02 --category C
 Ground-truth boxes are supplied as oracle detections in randomized order; ground-truth IDs are used only for scoring. The identity agreement uses a global one-to-one assignment per sequence. Switch counts include reappearances. This is not official HOTA, MOTA or IDF1; see [TrackEval](https://github.com/JonathonLuiten/TrackEval) for official evaluation.
 
 [Data sources and reproducibility](../../DATA_SOURCES.md)
+
+## Extended experiment
+
+The extended experiment adds a center/velocity Kalman filter with Joseph-form covariance update and IoU-gated global assignment. All three trackers receive identical foreground regions. No labels are available for the OpenCV sample; do not rank tracker quality by number of IDs or FPS alone.
+
+See the [Benchmark Observatory](../../dashboard/) for interactive reports.

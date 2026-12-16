@@ -42,7 +42,11 @@ def fit(train, genres, users=943, items=1682):
     profiles = positive @ normalized_genres
     profiles /= np.maximum(np.linalg.norm(profiles,axis=1,keepdims=True),1e-12)
     content = profiles @ normalized_genres.T
-    return seen, {"popularity": np.broadcast_to(pop, cf.shape), "item_cosine_cf": cf,
+    # Fixed rank; no test-set hyperparameter selection.
+    u,s,vt=np.linalg.svd(positive,full_matrices=False)
+    rank=min(32,len(s))
+    latent=(u[:,:rank]*s[:rank])@vt[:rank]
+    return seen, {"truncated_svd": latent, "popularity": np.broadcast_to(pop, cf.shape), "item_cosine_cf": cf,
                   "hybrid": .7*cf + .2*content + .1*pop}
 
 
@@ -91,6 +95,15 @@ def run(path):
         if len(ids)!=1682:
             raise ValueError("Incomplete movie metadata")
     result=evaluate(train,test,genres)
+    all_rows=sorted(train+test,key=lambda row:row[3])
+    cutoff=all_rows[int(.8*len(all_rows))][3]
+    past=[r for r in all_rows if r[3]<cutoff]
+    future=[r for r in all_rows if r[3]>=cutoff]
+    # Global cutoff, equal timestamps entirely on the future side.
+    temporal=evaluate(past,future,genres)
+    temporal.update(train_ratings=len(past),test_ratings=len(future),cutoff_unix=cutoff)
+    result["temporal_protocol"]=temporal
+    result["svd_rank"]=32
     result.update(dataset="MovieLens 100K",split="official u1.base/u1.test (random, not temporal)",
                   train_ratings=len(train),test_ratings=len(test),relevance="rating >= 4",elapsed_seconds=perf_counter()-t)
     return result

@@ -16,6 +16,8 @@ def analyze(rows):
     audit=Counter()
     months=defaultdict(lambda: {"gross":ZERO,"returns":ZERO,"invoices":set(),"customers":set()})
     customer_months=defaultdict(set)
+    customer_stats=defaultdict(lambda: {"last":None,"invoices":set(),"gross":ZERO})
+    latest_sale=None
     countries=defaultdict(lambda: ZERO)
     for invoice,stock,description,quantity,when,price,customer,country in rows:
         audit["input_rows"]+=1
@@ -49,6 +51,11 @@ def analyze(rows):
                 cid=str(customer)
                 m["customers"].add(cid)
                 customer_months[cid].add(month)
+                c=customer_stats[cid]
+                c["last"]=when if c["last"] is None else max(c["last"],when)
+                c["invoices"].add(str(invoice))
+                c["gross"]+=amount
+            latest_sale=when if latest_sale is None else max(latest_sale,when)
         if customer is None or not str(customer).strip():
             audit["missing_customer_rows"]+=1
         countries[str(country or "Unknown")]+=amount
@@ -67,7 +74,19 @@ def analyze(rows):
     cohort_rows=[{"first_observed_month":month,"customers":counts[0],
                   "active_by_month_offset":{str(k):round(v/counts[0],6) for k,v in sorted(counts.items())}}
                  for month,counts in sorted(cohorts.items())]
+    # Transparent business-rule segments, aggregate only; not learned clusters.
+    segments=defaultdict(lambda: {"customers":0,"gross":ZERO})
+    for c in customer_stats.values():
+        days=(latest_sale.date()-c["last"].date()).days
+        frequency=len(c["invoices"])
+        label=("recent_repeat" if days<=90 and frequency>=2 else
+               "recent_single" if days<=90 else "inactive_observed")
+        segments[label]["customers"]+=1
+        segments[label]["gross"]+=c["gross"]
     return {"currency":"GBP","data_quality":dict(audit),"monthly":result,
+            "customer_segments":[{"segment":k,"customers":v["customers"],"gross_sales_gbp":str(v["gross"])}
+                                 for k,v in sorted(segments.items())],
+            "segment_reference_date":latest_sale.date().isoformat() if latest_sale else None,
             "top_countries_by_net_sales":[{"country":name,"net_sales_gbp":str(value)}
                 for name,value in sorted(countries.items(),key=lambda x:(-x[1],x[0]))[:10]],
             "cohorts":cohort_rows,"known_purchasing_customers":len(customer_months),

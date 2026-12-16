@@ -63,3 +63,32 @@ jobs:
           path: results/
           if-no-files-found: error
           retention-days: 30
+  observatory:
+    needs: [public-data, ranking-lab]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s dashboard -v
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: benchmark-*
+          path: artifacts
+      - name: Assemble verified reports
+        run: |
+          mkdir -p results
+          cp artifacts/benchmark-tracking-lab/tracking.json results/
+          cp artifacts/benchmark-visual-search-lab/fashion.json results/
+          cp artifacts/benchmark-ranking-lab/ranking.json results/
+          cp artifacts/benchmark-business-analytics-lab/retail.json results/
+          python dashboard/export.py --results results --out benchmark-report.html
+      - name: Check Docker build
+        run: docker build -t benchmark-observatory .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-observatory
+          path: benchmark-report.html
+          if-no-files-found: error
+          retention-days: 30

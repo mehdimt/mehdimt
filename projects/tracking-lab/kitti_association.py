@@ -12,6 +12,7 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from tracker import Tracker, validate_box
 from motion_tracker import MotionTracker
+from kalman_tracker import KalmanTracker
 
 
 def parse_labels(path, category):
@@ -61,7 +62,7 @@ if __name__ == "__main__":
     if not paths:
         p.error("Supply the authorized KITTI training label directory")
     totals = {}
-    for name, factory in [("greedy_iou", Tracker), ("velocity_assignment", MotionTracker)]:
+    for name, factory in [("greedy_iou", Tracker), ("velocity_assignment", MotionTracker), ("kalman_assignment", KalmanTracker)]:
         rows = [associate(parse_labels(path, a.category), factory(.2, 3)) for path in paths]
         sums = {key: sum(r[key] for r in rows) for key in ["boxes", "switches", "identity_matches"]}
         sums["oracle_identity_agreement"] = sums["identity_matches"]/sums["boxes"] if sums["boxes"] else None

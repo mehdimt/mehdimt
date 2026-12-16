@@ -6,6 +6,7 @@ from time import perf_counter
 import cv2
 from tracker import Tracker
 from motion_tracker import MotionTracker
+from kalman_tracker import KalmanTracker
 
 
 def run(path, limit=250):
@@ -16,7 +17,7 @@ def run(path, limit=250):
     if not cap.isOpened():
         raise ValueError("Cannot decode input video")
     subtract = cv2.createBackgroundSubtractorMOG2(history=200, varThreshold=24, detectShadows=False)
-    trackers = {"greedy_iou": Tracker(.2, 3), "velocity_assignment": MotionTracker(.2, 3)}
+    trackers = {"greedy_iou": Tracker(.2, 3), "velocity_assignment": MotionTracker(.2, 3), "kalman_assignment": KalmanTracker(.2, 3)}
     counts = {name: {"track_ids": set(), "associations": 0, "seconds": 0.0} for name in trackers}
     frames, detections = 0, 0
     start = perf_counter()
