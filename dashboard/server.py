@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
-NAMES={"tracking":"tracking.json","fashion":"fashion.json","ranking":"ranking.json","retail":"retail.json"}
+NAMES={"tracking":"tracking.json","fashion":"fashion.json","ranking":"ranking.json","retail":"retail.json","spiking":"spiking.json"}
 STATIC=Path(__file__).with_name("index.html")
 
 

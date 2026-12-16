@@ -26,3 +26,7 @@ The CNN, adaptive ranking, stress test, forecasting and browser acceptance are s
 ## Partial validation at c745aa7
 
 [Run 49787360872](https://github.com/mehdimt/mehdimt/actions/runs/49787360872): CNN P@10 0.8337, AP@10 0.7897, query classification accuracy 0.858; synthetic Kalman identity-agreement F1 0.8747; retail backtest last-month WAPE 0.1815. MovieLens failed at certificate verification; combined browser acceptance was skipped. The new checkpoint retains certificate verification and adds tests, but requires fresh CI evidence.
+
+## Checkpoint c0a6d45
+
+[CI run 49789598635](https://github.com/mehdimt/mehdimt/actions/runs/49789598635): five data projects and JavaScript checks passed. Observatory failed at Chromium installation on Ubuntu 26.04, not at model evaluation. Ubuntu 24.04 is now pinned. Spiking mean accuracy across five overlapping holdouts: raw ridge 94.40%, broad random features 96.93%, LIF hybrid 96.71%. No original BLS or hardware-energy claim.

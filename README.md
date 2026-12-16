@@ -54,6 +54,16 @@ Explore the [personal website](https://mehditalebi.com/) for the broader portfol
 
 **Measured historical results:** CNN retrieval precision@10 83.37% on Fashion-MNIST; 541,909 real retail rows; synthetic Kalman identity-agreement F1 0.8747 (not official MOT accuracy). The CNN and tracking figures are from individually successful jobs of a partial run, not an entirely green workflow.
 
+## Measured results
+
+| Study | Verified historical result |
+| :--- | :--- |
+| Visual retrieval | CNN precision@10 83.37% (Fashion-MNIST) |
+| Spiking learning | Broad features 96.93%; LIF hybrid 96.71% mean accuracy |
+| Retail analytics | 541,909 input transactions |
+
+[Evaluation evidence and limitations](EVALUATION.md). These are measured results from successful individual jobs, not an assertion that the entire latest CI passed.
+
 ## Technical toolkit
 
 | Domain | Tools |

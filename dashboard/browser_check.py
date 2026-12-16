@@ -17,9 +17,9 @@ if __name__=="__main__":
             errors=[]
             page.on("pageerror",lambda e: errors.append(str(e)))
             page.goto(a.html.resolve().as_uri())
-            page.get_by_text("4 / 4 reports available",exact=True).wait_for()
+            page.get_by_text("5 / 5 reports available",exact=True).wait_for()
             for tab,heading in [("Object tracking","Synthetic tracking stress test"),("Visual search","Actual held-out image retrieval"),
-                                ("Recommendation","Chronological — train-observed catalog"),("Retail analytics","Rolling-origin forecast")]:
+                                ("Recommendation","Chronological — train-observed catalog"),("Retail analytics","Rolling-origin forecast"),("Spiking learning","Method comparison")]:
                 page.get_by_role("button",name=tab,exact=True).click()
                 page.get_by_role("heading",name=heading,exact=True).wait_for()
                 if tab=="Visual search":
@@ -34,4 +34,4 @@ if __name__=="__main__":
                 page.screenshot(path=str(a.out/f"{name}-{tab.lower().replace(' ','-')}.png"),full_page=True)
             page.close()
         browser.close()
-    print("Verified 8 project/viewport combinations and real image rendering")
+    print("Verified 10 project/viewport combinations and real image rendering")

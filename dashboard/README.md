@@ -4,7 +4,7 @@ A read-only responsive dashboard and JSON API for actual benchmark aggregates. I
 
 ## Run locally
 
-Collect the four result JSON files (`tracking.json`, `fashion.json`, `ranking.json`, `retail.json`) from the benchmark jobs or generate them with the commands in the individual project READMEs.
+Collect the five result JSON files (`tracking.json`, `fashion.json`, `ranking.json`, `retail.json`, `spiking.json`) from the benchmark jobs or generate them with the commands in the individual project READMEs.
 
 ```sh
 python dashboard/server.py --results results
@@ -12,7 +12,7 @@ python dashboard/server.py --results results
 python -m unittest discover -s dashboard -v
 ```
 
-API: `GET /healthz`, `GET /api/benchmarks`. Missing reports are shown as missing, not fabricated. Only the four explicitly named JSON files are served. This is a local read-only demo, not an authenticated public service.
+API: `GET /healthz`, `GET /api/benchmarks`. Missing reports are shown as missing, not fabricated. Only the five explicitly named JSON files are served. This is a local read-only demo, not an authenticated public service.
 
 ## Docker
 

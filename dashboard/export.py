@@ -8,7 +8,7 @@ from server import load_results, STATIC, NAMES
 def build(root):
     data=load_results(root)
     if set(data)!=set(NAMES):
-        raise ValueError("All four generated benchmark reports are required")
+        raise ValueError("All five generated benchmark reports are required")
     encoded=json.dumps(data,allow_nan=False).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
     html=STATIC.read_text()
     return html.replace("<script>","<script type=\"application/json\" id=\"benchmark-data\">"+encoded+"</script>\n<script>",1)

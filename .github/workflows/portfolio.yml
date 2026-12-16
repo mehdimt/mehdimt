@@ -73,7 +73,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   observatory:
-    needs: [public-data, ranking-lab]
+    needs: [public-data, ranking-lab, spiking-learning]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -92,6 +92,7 @@ jobs:
           cp artifacts/benchmark-visual-search-lab/fashion.json results/
           cp artifacts/benchmark-ranking-lab/ranking.json results/
           cp artifacts/benchmark-business-analytics-lab/retail.json results/
+          cp artifacts/benchmark-spiking-learning/spiking.json results/
           python dashboard/export.py --results results --out benchmark-report.html
       - name: Browser acceptance
         run: |
@@ -123,6 +124,6 @@ jobs:
       - run: python projects/spiking-learning-lab/experiment.py --out results/spiking.json
       - uses: actions/upload-artifact@v4
         with:
-          name: spiking-learning-results
+          name: benchmark-spiking-learning
           path: results/spiking.json
           if-no-files-found: error
