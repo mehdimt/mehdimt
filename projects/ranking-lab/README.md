@@ -70,3 +70,7 @@ A fifth model, adaptive hybrid, shrinks the personalized score toward popularity
 ## Additional evaluation
 
 All ranking protocols additionally report Hit Rate@K and Mean Reciprocal Rank@K; relevant ratings and candidate exclusions remain unchanged.
+
+## Reusable engineering and evaluation
+
+The sixth model is a seeded BPR factorization (24 latent factors, 5 epochs, regularized pairwise SGD). Negative examples come only from unrated train-observed items. Cold users fall back to popularity. The same split and candidate protocols evaluate it; no claimed improvement before CI. Reference: [Rendle et al., BPR](https://arxiv.org/abs/1205.2618).

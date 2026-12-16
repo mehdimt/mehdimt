@@ -120,7 +120,7 @@ def examples(gallery,gallery_y,queries,query_y,gvec,qvec):
     return results
 
 
-def run(data, report, epochs):
+def run(data, report, epochs, bundle=None):
     if not 1<=epochs<=20:
         raise ValueError("epochs must be from 1 to 20")
     torch.manual_seed(46)
@@ -154,6 +154,12 @@ def run(data, report, epochs):
                    "seed":46,"training_seconds":training_seconds,"torch_version":torch.__version__,
                    "parameter_count":sum(p.numel() for p in model.parameters()),"history":history}
     report["retrieval_examples"]=examples(train_x[gi],train_y[gi],test_x[qi],test_y[qi],gvec,qvec)
+    if bundle is not None:
+        from model_bundle import save_bundle,SearchEngine
+        save_bundle(bundle,model,train_x[gi],train_y[gi],gvec)
+        result=SearchEngine(bundle).search(test_x[qi[0]],5)
+        assert len(result["matches"])==5
+        report["bundle_inference_verified"]=True
     return report
 
 
@@ -162,8 +168,9 @@ if __name__=="__main__":
     p.add_argument("data",type=Path)
     p.add_argument("--report",type=Path,required=True)
     p.add_argument("--epochs",type=int,default=5)
+    p.add_argument("--bundle",type=Path)
     a=p.parse_args()
-    result=run(a.data,json.loads(a.report.read_text()),a.epochs)
+    result=run(a.data,json.loads(a.report.read_text()),a.epochs,a.bundle)
     temp=a.report.with_suffix(".tmp")
     temp.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     temp.replace(a.report)

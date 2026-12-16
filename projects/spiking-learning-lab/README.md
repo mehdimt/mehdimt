@@ -29,3 +29,7 @@ python projects/spiking-learning-lab/experiment.py --out results/spiking.json
 ```
 
 Dataset and reference: [scikit-learn load_digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html), [UCI Optical Recognition](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits). No raw data redistribution. The bundled subset is resplit for this study; not the original UCI train/test protocol. No spike-timing learning, event camera, neuromorphic hardware, energy measurements, or original BLS reproduction. Accuracy is only reported after execution. Results are available in the CI artifact.
+
+## Reusable engineering and evaluation
+
+An additional LIF-only ablation uses the 128 spike-rate features without raw pixels or nonlinear enhancement nodes. Compare all four methods on identical splits to assess the contribution of the hybrid feature composition. Earlier three-method results are preserved as historical evidence.

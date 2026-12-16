@@ -50,6 +50,7 @@ def run():
         methods={}
         for name,a,b in [("linear_ridge",x[train],x[test]),
                          ("broad_random_features",mapping.broad(x[train]),mapping.broad(x[test])),
+                         ("lif_only",train_spikes[:,64:192],test_spikes[:,64:192]),
                          ("lif_broad_hybrid",train_spikes,test_spikes)]:
             model=RidgeClassifier(alpha=1.0)
             model.fit(a,y[train])
@@ -61,6 +62,7 @@ def run():
         results.append({"seed":seed,"train":len(train),"test":len(test),
                         "train_mean_spike_rate":float(rates.mean()),
                         "elapsed_seconds":perf_counter()-t,"methods":methods})
+    # The LIF-only ablation measures whether raw pixels/enhancement nodes contribute.
     summary={}
     for name in results[0]["methods"]:
         summary[name]={metric:{"mean":float(np.mean([r["methods"][name][metric] for r in results])),

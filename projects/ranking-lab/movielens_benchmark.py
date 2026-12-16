@@ -5,6 +5,7 @@ from pathlib import Path
 from time import perf_counter
 import zipfile
 import numpy as np
+from bpr import fit_bpr
 
 
 def read_ratings(archive, member):
@@ -50,7 +51,7 @@ def fit(train, genres, users=943, items=1682):
     support=positive.sum(axis=1,keepdims=True)
     weight=support/(support+10.0)
     adaptive=weight*(.7*cf+.3*content)+(1-weight)*pop
-    return seen, {"adaptive_hybrid": adaptive, "truncated_svd": latent, "popularity": np.broadcast_to(pop, cf.shape), "item_cosine_cf": cf,
+    return seen, {"bpr_factorization":fit_bpr(positive,seen), "adaptive_hybrid": adaptive, "truncated_svd": latent, "popularity": np.broadcast_to(pop, cf.shape), "item_cosine_cf": cf,
                   "hybrid": .7*cf + .2*content + .1*pop}
 
 

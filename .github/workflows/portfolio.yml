@@ -53,7 +53,7 @@ jobs:
             visual-search-lab)
               python tools/dataio.py fashion --out data/fashion
               python projects/visual-search-lab/fashion_benchmark.py data/fashion --out results/fashion.json
-              python projects/visual-search-lab/deep_retrieval.py data/fashion --report results/fashion.json
+              python projects/visual-search-lab/deep_retrieval.py data/fashion --report results/fashion.json --bundle vision-model
               cp data/fashion/manifest.json results/manifest.json ;;
             ranking-lab)
               python tools/dataio.py movielens --out data/movielens
@@ -70,6 +70,13 @@ jobs:
         with:
           name: benchmark-${{ matrix.project }}
           path: results/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: matrix.project == 'visual-search-lab'
+        with:
+          name: fashion-model-bundle
+          path: vision-model/
           if-no-files-found: error
           retention-days: 30
   observatory:
@@ -99,8 +106,14 @@ jobs:
           pip install playwright==1.52.0
           python -m playwright install --with-deps chromium
           python dashboard/browser_check.py benchmark-report.html --out screenshots
-      - name: Check Docker build
-        run: docker build -t benchmark-observatory .
+      - name: Check Docker build and runtime
+        run: |
+          docker build -t benchmark-observatory .
+          docker run -d --name observatory-smoke -p 127.0.0.1:8000:8000 -v "$PWD/results:/reports:ro" benchmark-observatory
+          trap 'docker rm -f observatory-smoke' EXIT
+          curl --fail --retry 5 --retry-connrefused http://127.0.0.1:8000/healthz
+          curl --fail http://127.0.0.1:8000/api/benchmarks -o docker-response.json
+          python -c 'import json; assert len(json.load(open("docker-response.json"))) == 5'
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-observatory

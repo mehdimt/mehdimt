@@ -6,3 +6,4 @@ data/
 results/
 *.avi
 *.mp4
+vision-model/
