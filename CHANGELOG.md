@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Streamline the profile around five projects, measured evidence and verified demos. Add a portable evidence archive with source revision, run identity, hash manifest and exact allowlist checks.
+
+## Verified interactive release — 3df3f05
+
+[PR #3 CI](https://github.com/mehdimt/mehdimt/actions/runs/49796801544) passed seven jobs; the merge tree is identical. Actual CNN browser inference and Python/JavaScript parity on 450 held-out examples are verified.
+
 - Add an actual-model browser search interface and portable offline LIF digit inference with Python/JavaScript parity and Chromium acceptance.
 
 - Add track lifecycle diagnostics, paired per-class retrieval bootstrap, recommendation novelty/exposure/diversity, LIF simulation-budget sensitivity, and aggregate RFM analysis. Expose reports in the observatory and extend acceptance checks.

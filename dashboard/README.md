@@ -32,3 +32,7 @@ Open the HTML locally; no server or CDN is required. CI assembles and uploads th
 ## Acceptance coverage
 
 CI checks real generated reports in Chromium at 1440, 390 and 320 CSS pixels, with light and dark themes. It selects the recommendation metric and spiking macro-F1, checks the actual retrieval images, detects page errors and horizontal overflow, and runs a container HTTP smoke test against all five reports. A passing run is required for verification.
+
+## Portable evidence pack
+
+The CI packages all five reports, standalone HTML and the trained offline digit demo. `manifest.json` identifies the generating source revision and run ID and records size and SHA-256 for each included report and demo. `check_package.py` verifies the exact archive allowlist and hashes. These detect corruption, not untrusted authorship. Confirm the linked CI conclusion. No raw test fixtures, source video, movie ratings or individual customer records are included.
