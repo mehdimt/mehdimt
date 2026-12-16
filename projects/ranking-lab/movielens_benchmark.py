@@ -1,0 +1,107 @@
+"""MovieLens 100K official u1 split: popularity, item CF and genre hybrid."""
+import argparse
+import json
+from pathlib import Path
+from time import perf_counter
+import zipfile
+import numpy as np
+
+
+def read_ratings(archive, member):
+    rows = []
+    for line in archive.read("ml-100k/"+member).decode("ascii").splitlines():
+        user, item, rating, timestamp = map(int,line.split())
+        if not 1<=user<=943 or not 1<=item<=1682 or not 1<=rating<=5:
+            raise ValueError("Invalid MovieLens rating")
+        rows.append((user-1,item-1,rating,timestamp))
+    return rows
+
+
+def metrics(ranked, relevant, k):
+    hits = np.isin(ranked[:k], list(relevant))
+    discounts = 1/np.log2(np.arange(2,k+2))
+    return np.array([hits.sum()/k, hits.sum()/len(relevant),
+                     (hits*discounts[:len(hits)]).sum()/discounts[:min(k,len(relevant))].sum()])
+
+
+def fit(train, genres, users=943, items=1682):
+    seen = np.zeros((users,items), dtype=bool)
+    positive = np.zeros((users,items), dtype=np.float32)
+    for u,i,r,_ in train:
+        seen[u,i] = True
+        positive[u,i] = r>=4
+    pop = positive.sum(axis=0)
+    pop = pop/max(float(pop.max()),1)
+    denom = np.maximum(np.sqrt(positive.sum(axis=0)),1)
+    similarity = (positive.T @ positive) / denom[:,None] / denom[None,:]
+    np.fill_diagonal(similarity,0)
+    # Normalize rows of the user/item-score matrix so hybrid weights have comparable scales.
+    cf = positive @ similarity
+    cf /= np.maximum(cf.max(axis=1,keepdims=True),1e-12)
+    normalized_genres = genres/np.maximum(np.linalg.norm(genres,axis=1,keepdims=True),1e-12)
+    profiles = positive @ normalized_genres
+    profiles /= np.maximum(np.linalg.norm(profiles,axis=1,keepdims=True),1e-12)
+    content = profiles @ normalized_genres.T
+    return seen, {"popularity": np.broadcast_to(pop, cf.shape), "item_cosine_cf": cf,
+                  "hybrid": .7*cf + .2*content + .1*pop}
+
+
+def evaluate(train, test, genres, k=10, users=943, items=1682):
+    if not 0<k<=items:
+        raise ValueError("Invalid k")
+    seen,scores = fit(train,genres,users,items)
+    truth = [set() for _ in range(users)]
+    for u,i,r,_ in test:
+        if seen[u,i]:
+            raise ValueError("Train/test interaction overlap")
+        if r>=4:
+            truth[u].add(i)
+    active = [u for u in range(users) if truth[u]]
+    if not active:
+        raise ValueError("No relevant test ratings")
+    output = {}
+    for name, matrix in scores.items():
+        rows=[]
+        coverage=set()
+        for u in active:
+            order=np.argsort(-matrix[u],kind="stable")
+            ranked=order[~seen[u,order]][:k]
+            rows.append(metrics(ranked,truth[u],k))
+            coverage.update(map(int,ranked))
+        output[name] = dict(zip(["precision_at_k","recall_at_k","ndcg_at_k"], map(float,np.mean(rows,axis=0))))
+        output[name]["catalog_coverage"] = len(coverage)/items
+    return {"evaluated_users":len(active),"k":k,"methods":output}
+
+
+def run(path):
+    t=perf_counter()
+    with zipfile.ZipFile(path) as z:
+        train,test=read_ratings(z,"u1.base"),read_ratings(z,"u1.test")
+        if len(train)!=80000 or len(test)!=20000:
+            raise ValueError("Unexpected official split size")
+        genres=np.zeros((1682,19),dtype=np.float32)
+        ids=set()
+        for line in z.read("ml-100k/u.item").decode("latin-1").splitlines():
+            p=line.split("|")
+            i=int(p[0])-1
+            if not 0<=i<1682 or i in ids or len(p)!=24:
+                raise ValueError("Invalid movie metadata")
+            ids.add(i)
+            genres[i]=list(map(int,p[5:]))
+        if len(ids)!=1682:
+            raise ValueError("Incomplete movie metadata")
+    result=evaluate(train,test,genres)
+    result.update(dataset="MovieLens 100K",split="official u1.base/u1.test (random, not temporal)",
+                  train_ratings=len(train),test_ratings=len(test),relevance="rating >= 4",elapsed_seconds=perf_counter()-t)
+    return result
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("dataset",type=Path)
+    p.add_argument("--out",type=Path,required=True)
+    a=p.parse_args()
+    result=run(a.dataset)
+    a.out.parent.mkdir(parents=True,exist_ok=True)
+    a.out.write_text(json.dumps(result,indent=2)+"\n")
+    print(json.dumps(result,indent=2))

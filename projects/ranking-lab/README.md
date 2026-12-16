@@ -42,3 +42,17 @@ The item vectors and relevance labels are hand-authored synthetic fixtures. Ther
 - `demo.mjs`: reproducible example.
 - `ranking.test.mjs`: nine tests for ranking, metrics and edge cases.
 
+
+## Real-interaction recommendation benchmark
+
+The additional Python benchmark uses the official MovieLens 100K u1 split (80,000 training and 20,000 test ratings), not synthetic ratings. Compare train-only popularity, item-item cosine collaborative filtering and a fixed hybrid of CF, genre similarity and popularity. Positive feedback/relevance means rating >= 4. Exclude every train-rated item from candidate ranking, including low ratings. Evaluate users with at least one held-out positive rating, full item catalog, macro precision/recall/nDCG@10 and catalog coverage. Hybrid weights are fixed, not tuned on test. This split is random, not chronological; no online conversion claims.
+
+```sh
+python -m pip install -r requirements-benchmarks.txt
+python tools/dataio.py movielens --out data/movielens
+python projects/ranking-lab/movielens_benchmark.py data/movielens/ml-100k.zip --out results/ranking.json
+```
+
+Run from repository root. See [data terms](../../DATA_SOURCES.md); raw ratings are not committed.
+
+[Data sources and reproducibility](../../DATA_SOURCES.md)

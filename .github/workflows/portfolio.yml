@@ -15,25 +15,51 @@ jobs:
           node-version: '24'
       - run: node --test projects/ranking-lab/ranking.test.mjs
       - run: node projects/ranking-lab/demo.mjs
-  python-labs:
+  public-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        project: [tracking-lab, visual-search-lab, business-analytics-lab]
+        project: [tracking-lab, visual-search-lab, ranking-lab, business-analytics-lab]
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-benchmarks.txt
+      - run: pip install -r requirements-benchmarks.txt
       - name: Run unit tests
         working-directory: projects/${{ matrix.project }}
         run: python -m unittest -v
-      - name: Run example
-        working-directory: projects/${{ matrix.project }}
+      - name: Run public-data experiment
         run: |
+          mkdir -p results
           case "${{ matrix.project }}" in
-            tracking-lab) python tracker.py ;;
-            visual-search-lab) python search.py ;;
-            business-analytics-lab) python analytics.py ;;
+            tracking-lab)
+              python tools/dataio.py video --out data/video
+              python projects/tracking-lab/video_benchmark.py data/video/vtest.avi --out results/tracking.json
+              cp data/video/manifest.json results/manifest.json ;;
+            visual-search-lab)
+              python tools/dataio.py fashion --out data/fashion
+              python projects/visual-search-lab/fashion_benchmark.py data/fashion --out results/fashion.json
+              cp data/fashion/manifest.json results/manifest.json ;;
+            ranking-lab)
+              python tools/dataio.py movielens --out data/movielens
+              python projects/ranking-lab/movielens_benchmark.py data/movielens/ml-100k.zip --out results/ranking.json
+              cp data/movielens/manifest.json results/manifest.json ;;
+            business-analytics-lab)
+              python tools/dataio.py retail --out data/retail
+              python projects/business-analytics-lab/retail_benchmark.py data/retail/online-retail.zip --out results/retail.json
+              cp data/retail/manifest.json results/manifest.json ;;
           esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ matrix.project }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

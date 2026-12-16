@@ -28,3 +28,17 @@ Python 3.12+ with the standard SQLite module. The January demo has USD revenue o
 ## Limitations
 
 This is a small analytics contract, not an accounting system. It does not model tax, exchange rates, payment timing, order revisions or audit authorization. The reporting query uses validated month parameters and grouped aggregation. Production systems need stronger schema controls, overflow handling, reconciliation, authorization and larger-scale tests.
+
+## Real retail transaction analysis
+
+The public-data pipeline streams UCI Online Retail's original workbook and checks its schema. It produces monthly gross sales, returns, net sales, invoice counts, observed customer activity, top markets and first-observed purchase cohorts. Monetary aggregation uses Decimal from source numeric representations. Missing customer IDs remain in financial totals but not customer metrics. Negative quantities represent returns; negative prices, nonintegral/zero quantities, invalid dates and positive cancellation rows are excluded and counted. Zero-price rows remain explicitly counted. No inferred costs, invented margins or customer-level outputs. The original workbook has no COGS field, so gross profit is unavailable. Months at dataset boundaries may be partial.
+
+```sh
+python -m pip install -r requirements-benchmarks.txt
+python tools/dataio.py retail --out data/retail
+python projects/business-analytics-lab/retail_benchmark.py data/retail/online-retail.zip --out results/retail.json
+```
+
+Run from repository root. Cohorts represent observed repeat purchasing, not verified acquisition or churn; offsets absent from the report have no observed active buyers. No cross-currency conversions.
+
+[Data sources and reproducibility](../../DATA_SOURCES.md)

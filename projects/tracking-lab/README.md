@@ -31,3 +31,25 @@ The example shows two synthetic moving objects, a changed detection order and a 
 ## Limitations
 
 This deliberately transparent baseline uses no motion prediction, appearance features, trained detector, real video, Hungarian optimization, or external dataset. Fast motion and overlapping trajectories can cause identity switches. MOTA, IDF1 and HOTA are not reported because no annotated benchmark has been run. A research extension would compare this baseline with motion-aware association on an appropriately licensed dataset.
+
+## Public-video experiment and improved tracker
+
+The motion tracker uses constant-velocity box prediction and globally optimal gated assignment via SciPy. Compare it against the original greedy baseline on exactly the same detections from OpenCV's MOG2 foreground segmentation. This is moving-region tracking, not a learned person/vehicle detector; no accuracy claims on unlabeled footage.
+
+From the repository root:
+
+```sh
+python -m pip install -r requirements-benchmarks.txt
+python tools/dataio.py video --out data/video
+python projects/tracking-lab/video_benchmark.py data/video/vtest.avi --out results/tracking.json
+```
+
+The report records decoded frames, moving-region detections, track IDs, association time and pipeline FPS. Fewer tracks does not necessarily mean better accuracy. No video or track-level records are published. To run optional KITTI association-only diagnostics, obtain training labels via the official registered KITTI portal and run:
+
+```sh
+python projects/tracking-lab/kitti_association.py /path/to/label_02 --category Car
+```
+
+Ground-truth boxes are supplied as oracle detections in randomized order; ground-truth IDs are used only for scoring. The identity agreement uses a global one-to-one assignment per sequence. Switch counts include reappearances. This is not official HOTA, MOTA or IDF1; see [TrackEval](https://github.com/JonathonLuiten/TrackEval) for official evaluation.
+
+[Data sources and reproducibility](../../DATA_SOURCES.md)
