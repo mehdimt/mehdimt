@@ -141,6 +141,10 @@ def run(data, report, epochs):
     metrics=evaluate(gvec,train_y[gi],qvec,test_y[qi],k=10)
     metrics["elapsed_seconds"]=perf_counter()-start
     metrics["query_classification_accuracy"]=float(np.mean(pred==test_y[qi]))
+    confusion=np.zeros((10,10),dtype=int)
+    np.add.at(confusion,(test_y[qi],pred),1)
+    report["cnn_error_analysis"]={"classes":CLASSES,"confusion_matrix":confusion.tolist(),
+        "per_class_accuracy":{name:float(confusion[i,i]/confusion[i].sum()) for i,name in enumerate(CLASSES)}}
     if report.get("gallery")!=len(gi) or report.get("queries")!=len(qi) or report.get("k")!=10:
         raise ValueError("Baseline report and CNN protocol differ")
     report["methods"]["cnn_embedding"]=metrics

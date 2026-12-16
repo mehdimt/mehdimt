@@ -80,13 +80,20 @@ def evaluate(train, test, genres, k=10, users=943, items=1682, known_catalog_onl
     for name, matrix in scores.items():
         rows=[]
         coverage=set()
+        hit_users=0
+        reciprocal=[]
         for u in active:
             order=np.argsort(-matrix[u],kind="stable")
             ranked=order[(~seen[u,order]) & available[order]][:k]
             rows.append(metrics(ranked,truth[u],k))
             coverage.update(map(int,ranked))
+            hits=np.flatnonzero(np.isin(ranked,list(truth[u])))
+            hit_users+=int(len(hits)>0)
+            reciprocal.append(1/float(hits[0]+1) if len(hits) else 0.)
         output[name] = dict(zip(["precision_at_k","recall_at_k","ndcg_at_k"], map(float,np.mean(rows,axis=0))))
         output[name]["catalog_coverage"] = len(coverage)/int(available.sum())
+        output[name]["hit_rate_at_k"]=hit_users/len(active)
+        output[name]["mrr_at_k"]=float(np.mean(reciprocal))
         per_user[name]=np.asarray(rows)
     segments={}
     for label,mask in [("cold_no_positive",support[active]==0),("sparse_1_to_9", (support[active]>0)&(support[active]<10)),

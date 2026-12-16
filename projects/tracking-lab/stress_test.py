@@ -64,7 +64,14 @@ def run():
         rows=[evaluate(factory(.2,3),scenario(seed),600) for seed in range(20)]
         output[name]={"mean_identity_agreement_f1":float(np.mean([r["identity_agreement_f1"] for r in rows])),
                       "mean_switches":float(np.mean([r["identity_switches"] for r in rows]))}
-    return {"protocol":"synthetic stress test; 20 fixed seeds, 100 frames, 6 objects, 15% missed observations, noise and false regions; not official IDF1",
+    sensitivity={}
+    for drop in (0.,.15,.30):
+        sensitivity[str(drop)]={}
+        for name,factory in [("greedy_iou",Tracker),("velocity_assignment",MotionTracker),("kalman_assignment",KalmanTracker)]:
+            rows=[evaluate(factory(.2,3),scenario(seed,drop=drop),600) for seed in range(20,30)]
+            values=[r["identity_agreement_f1"] for r in rows]
+            sensitivity[str(drop)][name]={"mean":float(np.mean(values)),"std":float(np.std(values,ddof=1))}
+    return {"miss_rate_sensitivity":sensitivity,"protocol":"synthetic stress test; 20 fixed seeds, 100 frames, 6 objects, 15% missed observations, noise and false regions; not official IDF1",
             "methods":output}
 
 

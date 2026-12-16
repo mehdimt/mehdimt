@@ -75,3 +75,7 @@ python projects/tracking-lab/mot_export.py /path/to/det.txt --frames 600 --metho
 ```
 
 Set the actual frame count and detection confidence threshold for your sequence. Run [TrackEval's official evaluator](https://github.com/JonathonLuiten/TrackEval/blob/master/docs/MOTChallenge-Official/Readme.md) with the appropriate ground truth and dataset configuration. Neither official MOTChallenge nor KITTI scores have been measured by this repository's automated workflow.
+
+## Additional evaluation
+
+The stress test additionally reports sensitivity at 0%, 15% and 30% observation dropout using ten separate fixed seeds per condition (20–29), with mean and sample SD. These are synthetic diagnostics, not official MOT accuracy.

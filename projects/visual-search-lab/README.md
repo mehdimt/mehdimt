@@ -58,3 +58,7 @@ python projects/visual-search-lab/deep_retrieval.py data/fashion --report result
 ```
 
 The report includes validation history, training time, parameter count, held-out classification accuracy and retrieval metrics, plus one preselected query per category with its five actual nearest gallery images. Images: Fashion-MNIST, copyright 2017 Zalando SE, MIT license; [dataset and license](https://github.com/zalandoresearch/fashion-mnist). Image examples are generated into CI artifacts, not checked into Git. Results depend on the tested environment. No claim of superiority until comparison results are measured.
+
+## Additional evaluation
+
+The CNN report additionally includes a ten-class confusion matrix and per-class accuracy for the fixed 1,000-query test set. These are classification diagnostics, not exact-SKU retrieval accuracy.

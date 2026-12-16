@@ -63,6 +63,7 @@ jobs:
               python tools/dataio.py retail --out data/retail
               python projects/business-analytics-lab/retail_benchmark.py data/retail/online-retail.zip --out results/retail.json
               python projects/business-analytics-lab/forecast.py --report results/retail.json
+              python projects/business-analytics-lab/reconcile.py --report results/retail.json --csv results/monthly-kpis.csv
               cp data/retail/manifest.json results/manifest.json ;;
           esac
       - uses: actions/upload-artifact@v4

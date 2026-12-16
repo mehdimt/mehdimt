@@ -58,3 +58,7 @@ python projects/business-analytics-lab/forecast.py --report results/retail.json
 ```
 
 It excludes both boundary months conservatively, checks month continuity, starts with three historical complete months, and compares last-month and trailing-three-month averages without using future observations. Reports fold-level predictions, MAE and WAPE. With only one year of observations, seasonal or production forecast claims are unwarranted.
+
+## Additional evaluation
+
+Run `python projects/business-analytics-lab/reconcile.py --report results/retail.json --csv results/monthly-kpis.csv` to reconcile exact Decimal totals and input row classifications before exporting aggregate monthly KPIs. No individual customer data are exported.

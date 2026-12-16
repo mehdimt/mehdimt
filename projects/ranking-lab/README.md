@@ -66,3 +66,7 @@ See the [Benchmark Observatory](../../dashboard/) for interactive reports.
 ## Cold-start and robustness evaluation
 
 A fifth model, adaptive hybrid, shrinks the personalized score toward popularity using training-positive support n/(n+10). No test-driven fitting or weight tuning. Each split now reports cold users (no positive train ratings), sparse (1–9 positives), warm (10+), and a paired 1,000-replicate user bootstrap interval for adaptive-hybrid minus popularity nDCG. This is a descriptive interval conditional on the dataset/protocol, not a significance claim across deployments. A separate chronological sensitivity analysis limits the candidate catalog to items observed in training, reports excluded relevant interactions, and redefines relevance within that catalog. Compare methods within the same protocol; results across different candidate policies are not directly interchangeable.
+
+## Additional evaluation
+
+All ranking protocols additionally report Hit Rate@K and Mean Reciprocal Rank@K; relevant ratings and candidate exclusions remain unchanged.

@@ -22,3 +22,7 @@ The CNN, adaptive ranking, stress test, forecasting and browser acceptance are s
 - Do not use the test split to select hyperparameters or compare results across incompatible protocols.
 - No source video or customer-level records in public artifacts. Fashion-MNIST example images are small, attributed samples from the MIT-licensed dataset.
 - Official MOTChallenge/KITTI evaluation is not claimed. Aggregate retail revenue is not profit; observed activity is not a validated churn model.
+
+## Partial validation at c745aa7
+
+[Run 49787360872](https://github.com/mehdimt/mehdimt/actions/runs/49787360872): CNN P@10 0.8337, AP@10 0.7897, query classification accuracy 0.858; synthetic Kalman identity-agreement F1 0.8747; retail backtest last-month WAPE 0.1815. MovieLens failed at certificate verification; combined browser acceptance was skipped. The new checkpoint retains certificate verification and adds tests, but requires fresh CI evidence.

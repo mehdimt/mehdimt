@@ -48,6 +48,12 @@ Interactive aggregate reports, real retrieval examples, training history, API, D
 
 Explore the [personal website](https://mehditalebi.com/) for the broader portfolio and research background.
 
+## Engineering evidence
+
+[Verified results and limitations](EVALUATION.md) · [Data provenance](DATA_SOURCES.md) · [Model card](projects/visual-search-lab/MODEL_CARD.md)
+
+**Measured historical results:** CNN retrieval precision@10 83.37% on Fashion-MNIST; 541,909 real retail rows; synthetic Kalman identity-agreement F1 0.8747 (not official MOT accuracy). The CNN and tracking figures are from individually successful jobs of a partial run, not an entirely green workflow.
+
 ## Technical toolkit
 
 | Domain | Tools |
