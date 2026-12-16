@@ -70,3 +70,7 @@ Run `python projects/business-analytics-lab/cohort_export.py results/retail.json
 ## Release acceptance extensions
 
 The shared dashboard now includes a selectable observed cohort table through the last dataset month, zero observed activity when absent, and no fabricated future rates. Boundary months may be partial.
+
+## Deeper evaluation
+
+RFM aggregates use fixed transparent bands for recency, distinct invoice frequency and gross positive-sale value. They are descriptive and exclude unknown customers; not profit, CLV or predicted churn.

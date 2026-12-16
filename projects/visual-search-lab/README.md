@@ -74,3 +74,7 @@ Run `python projects/visual-search-lab/inference_api.py vision-model` for a loop
 ## Release acceptance extensions
 
 `check_live_api.py vision-model data/fashion --report results/fashion.json` exercises the HTTP API with the actual reloaded model and a real held-out query, verifies the same results as direct inference, and rejects invalid pixels. This complements the mocked HTTP contract tests.
+
+## Deeper evaluation
+
+The CNN-versus-pixel comparison includes per-class precision@10 on the same held-out queries and a paired 1,000-replicate category-stratified bootstrap interval for the precision difference. Conditional on the fixed trained model and gallery, not external-validation uncertainty.

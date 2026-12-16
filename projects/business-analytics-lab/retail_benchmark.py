@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import zipfile
 from openpyxl import load_workbook
+from rfm import summarize
 
 ZERO=Decimal(0)
 
@@ -84,6 +85,7 @@ def analyze(rows):
         segments[label]["customers"]+=1
         segments[label]["gross"]+=c["gross"]
     return {"currency":"GBP","data_quality":dict(audit),"monthly":result,
+            "rfm":summarize(customer_stats,latest_sale),
             "customer_segments":[{"segment":k,"customers":v["customers"],"gross_sales_gbp":str(v["gross"])}
                                  for k,v in sorted(segments.items())],
             "segment_reference_date":latest_sale.date().isoformat() if latest_sale else None,

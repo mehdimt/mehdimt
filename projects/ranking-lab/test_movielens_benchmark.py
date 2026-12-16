@@ -24,7 +24,7 @@ class MovieLensTests(unittest.TestCase):
         self.assertEqual(r["evaluated_users"],2)
         self.assertEqual(len(r["methods"]),6)
         for m in r["methods"].values():
-            self.assertTrue(all(0<=v<=1.000001 for v in m.values()))
+            self.assertTrue(all(0<=v<=1.000001 for k,v in m.items() if k!='novelty_bits_at_k'))
 
     def test_known_catalog_and_cold_support(self):
         train=[(0,0,5,0),(1,1,5,0)]

@@ -82,3 +82,7 @@ Run `python projects/ranking-lab/recommend_movies.py data/movielens/ml-100k.zip 
 ## Release acceptance extensions
 
 The real-data profile acceptance check exercises cold and liked/excluded profiles, verifies unique recommendations, stable ordering, and repeatability; the report contains only acceptance metadata, not ratings.
+
+## Deeper evaluation
+
+Each protocol additionally reports train-derived novelty in bits (Laplace-smoothed positive counts), exposure outside the top 20% of positive-observed items, and within-list cosine genre diversity. These are descriptive beyond-accuracy metrics, not fairness or user satisfaction guarantees.
