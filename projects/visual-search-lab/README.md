@@ -78,3 +78,7 @@ Run `python projects/visual-search-lab/inference_api.py vision-model` for a loop
 ## Deeper evaluation
 
 The CNN-versus-pixel comparison includes per-class precision@10 on the same held-out queries and a paired 1,000-replicate category-stratified bootstrap interval for the precision difference. Conditional on the fixed trained model and gallery, not external-validation uncertainty.
+
+## Interactive local inference
+
+After obtaining the trusted `vision-model` bundle, run `python projects/visual-search-lab/inference_api.py vision-model` and open `http://127.0.0.1:8001/`. Upload a 28 × 28 PNG, choose the number of matches, and inspect actual returned images. The service is loopback-only. CI exercises the browser using a held-out test PNG and the actual model at two viewport widths.

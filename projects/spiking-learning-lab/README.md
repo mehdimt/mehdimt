@@ -45,3 +45,7 @@ Run `python projects/spiking-learning-lab/robustness.py --report results/spiking
 ## Deeper evaluation
 
 A fixed 4/8/16/24/48-step LIF budget comparison refits the same classifier at each budget on five identical splits; reports accuracy, spike rates and CPU feature time. No selection using test results and no energy claims.
+
+## Portable offline inference
+
+Run `python projects/spiking-learning-lab/export_portable.py --out results/digit-demo.html --fixtures /tmp/digit-fixtures.json`, then `node projects/spiking-learning-lab/check_portable.mjs /tmp/digit-fixtures.json`. The test compares Python and JavaScript predictions and decision scores on 450 held-out examples. Open the generated HTML offline to draw binary digits. Its example is synthetic; raw test fixtures stay local and must not be published. CI uploads the standalone HTML and aggregate reports, and tests the demo in Chromium.

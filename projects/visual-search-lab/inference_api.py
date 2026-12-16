@@ -31,7 +31,17 @@ def handler(engine):
             self.end_headers()
             self.wfile.write(body)
         def do_GET(self):
-            if self.path=="/healthz":
+            if self.path=="/":
+                body=Path(__file__).with_name("search_ui.html").read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type","text/html; charset=utf-8")
+                self.send_header("Content-Length",str(len(body)))
+                self.send_header("Cache-Control","no-store")
+                self.send_header("X-Content-Type-Options","nosniff")
+                self.send_header("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
+                self.end_headers()
+                self.wfile.write(body)
+            elif self.path=="/healthz":
                 self.reply(200,{"status":"ok","domain":"Fashion-MNIST"})
             else:
                 self.reply(404,{"error":"not found"})
