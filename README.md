@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/profile-banner.svg" alt="Mehdi Talebi — Applied AI, Data Science and Software Engineering" width="100%">
+<img src="assets/identity-minimal-v3.svg" alt="Mehdi Talebi — Applied AI, Data Science and Software Engineering" width="100%">
 
 [**Portfolio**](https://mehditalebi.com/) &nbsp; / &nbsp; [**LinkedIn**](https://linkedin.com/in/mehditalebi-)
 
