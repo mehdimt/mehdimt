@@ -74,3 +74,7 @@ All ranking protocols additionally report Hit Rate@K and Mean Reciprocal Rank@K;
 ## Reusable engineering and evaluation
 
 The sixth model is a seeded BPR factorization (24 latent factors, 5 epochs, regularized pairwise SGD). Negative examples come only from unrated train-observed items. Cold users fall back to popularity. The same split and candidate protocols evaluate it; no claimed improvement before CI. Reference: [Rendle et al., BPR](https://arxiv.org/abs/1205.2618).
+
+## Practical workflow
+
+Run `python projects/ranking-lab/recommend_movies.py data/movielens/ml-100k.zip --liked 1 50 --exclude 100 --k 5` for recommendations for a newly specified profile using one-based MovieLens IDs. Train-only co-occurrence, genres and popularity; excluded and liked items cannot reappear. The CI checks actual MovieLens recommendations without publishing individual ratings or movie metadata artifacts.

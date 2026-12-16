@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add local image inference HTTP API, train-only new-profile recommendation CLI, spiking noise/dropout evaluation, tracking aggregate CSV and cohort CSV, with automated tests.
+
 - Pin Ubuntu 24.04 for Playwright compatibility; preserve browser acceptance.
 - Add a minimal versioned profile identity asset and integrate all five studies in the observatory.
 - Export and reload a numerical CNN model bundle; verify inference using a held-out query.

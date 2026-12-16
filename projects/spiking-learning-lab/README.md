@@ -33,3 +33,7 @@ Dataset and reference: [scikit-learn load_digits](https://scikit-learn.org/stabl
 ## Reusable engineering and evaluation
 
 An additional LIF-only ablation uses the 128 spike-rate features without raw pixels or nonlinear enhancement nodes. Compare all four methods on identical splits to assess the contribution of the hybrid feature composition. Earlier three-method results are preserved as historical evidence.
+
+## Practical workflow
+
+Run `python projects/spiking-learning-lab/robustness.py --report results/spiking.json` for held-out Gaussian noise (sigma 0.15) and 20% random pixel dropout. Fit on clean training data only, compare all four methods on identical perturbed samples over the same five fixed splits. Descriptive robustness results, not hardware or energy evidence.

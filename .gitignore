@@ -7,3 +7,5 @@ results/
 *.avi
 *.mp4
 vision-model/
+benchmark-report.html
+screenshots/

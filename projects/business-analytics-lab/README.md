@@ -62,3 +62,7 @@ It excludes both boundary months conservatively, checks month continuity, starts
 ## Additional evaluation
 
 Run `python projects/business-analytics-lab/reconcile.py --report results/retail.json --csv results/monthly-kpis.csv` to reconcile exact Decimal totals and input row classifications before exporting aggregate monthly KPIs. No individual customer data are exported.
+
+## Practical workflow
+
+Run `python projects/business-analytics-lab/cohort_export.py results/retail.json --out results/cohorts.csv` for observed cohort rates at every elapsed month up to the dataset end. Missing activity within observed months is zero; future months are excluded and boundary months flagged. Rates use the rounded source aggregate; individual records are not exported.

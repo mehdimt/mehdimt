@@ -79,3 +79,7 @@ Set the actual frame count and detection confidence threshold for your sequence.
 ## Additional evaluation
 
 The stress test additionally reports sensitivity at 0%, 15% and 30% observation dropout using ten separate fixed seeds per condition (20–29), with mean and sample SD. These are synthetic diagnostics, not official MOT accuracy.
+
+## Practical workflow
+
+Run `python projects/tracking-lab/diagnostics.py results/tracking.json --out results/tracking-diagnostics.csv` for aggregate method comparisons. Reject reports where methods have unequal detection counts; report association latency per region without publishing video or track-level records. This is not a detection-accuracy benchmark.

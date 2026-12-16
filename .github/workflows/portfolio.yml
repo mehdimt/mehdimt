@@ -49,6 +49,7 @@ jobs:
               python tools/dataio.py video --out data/video
               python projects/tracking-lab/video_benchmark.py data/video/vtest.avi --out results/tracking.json
               python projects/tracking-lab/stress_test.py --report results/tracking.json
+              python projects/tracking-lab/diagnostics.py results/tracking.json --out results/tracking-diagnostics.csv
               cp data/video/manifest.json results/manifest.json ;;
             visual-search-lab)
               python tools/dataio.py fashion --out data/fashion
@@ -58,12 +59,15 @@ jobs:
             ranking-lab)
               python tools/dataio.py movielens --out data/movielens
               python projects/ranking-lab/movielens_benchmark.py data/movielens/ml-100k.zip --out results/ranking.json
+              python projects/ranking-lab/recommend_movies.py data/movielens/ml-100k.zip --liked 1 50 --k 5 > /tmp/recommendation-demo.json
+              python -c 'import json; r=json.load(open("/tmp/recommendation-demo.json"))["recommendations"]; assert len(r)==5 and all(x["movie_id"] not in (1,50) for x in r)'
               cp data/movielens/manifest.json results/manifest.json ;;
             business-analytics-lab)
               python tools/dataio.py retail --out data/retail
               python projects/business-analytics-lab/retail_benchmark.py data/retail/online-retail.zip --out results/retail.json
               python projects/business-analytics-lab/forecast.py --report results/retail.json
               python projects/business-analytics-lab/reconcile.py --report results/retail.json --csv results/monthly-kpis.csv
+              python projects/business-analytics-lab/cohort_export.py results/retail.json --out results/cohorts.csv
               cp data/retail/manifest.json results/manifest.json ;;
           esac
       - uses: actions/upload-artifact@v4
@@ -135,6 +139,7 @@ jobs:
       - run: pip install -r projects/spiking-learning-lab/requirements.txt
       - run: python -m unittest discover -s projects/spiking-learning-lab -v
       - run: python projects/spiking-learning-lab/experiment.py --out results/spiking.json
+      - run: python projects/spiking-learning-lab/robustness.py --report results/spiking.json
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-spiking-learning

@@ -66,3 +66,7 @@ The CNN report additionally includes a ten-class confusion matrix and per-class 
 ## Reusable engineering and evaluation
 
 The CI trains the CNN, exports a versioned numeric NPZ model and gallery, reloads it and runs inference on an independent test query. Add `--bundle vision-model` to the training command, then run `python projects/visual-search-lab/search_image.py vision-model query.png --k 5`. Use a 28×28 grayscale image. Only load trusted CI bundles: hashes detect corruption, not malicious authorship. No pickle deserialization. The bundle contains licensed Fashion-MNIST images; attribution is in its manifest. This is not a generic product-photo model.
+
+## Practical workflow
+
+Run `python projects/visual-search-lab/inference_api.py vision-model` for a loopback-only JSON API. POST `/v1/search` with `pixels` (784 integers 0–255) and optional `k` (1–20); GET `/healthz`. The service loads the trusted bundle once, bounds request size and validates pixel types. Tests cover the HTTP contract; model inference is independently verified by the training workflow. Local demo only; not production authentication or arbitrary-photo retrieval.
