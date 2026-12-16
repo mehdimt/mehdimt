@@ -1,0 +1,44 @@
+# Ranking & Retrieval Lab
+
+A small, reproducible **AI-assisted portfolio example** of content-based recommendation and offline ranking evaluation. This is a new educational demonstration, not a production recommender or a claim of prior research results.
+
+## Run
+
+Requires Node.js 20+; no packages, external datasets, secrets or network calls.
+
+```sh
+node demo.mjs
+node --test ranking.test.mjs
+```
+
+## Design
+
+```mermaid
+flowchart LR
+  A[Synthetic item vectors] --> C[Cosine scoring]
+  B[Query vector] --> C
+  C --> D[Exclude seen items]
+  D --> E[Stable top-k ranking]
+  E --> F[Offline evaluation]
+  G[Held-out relevance labels] --> F
+```
+
+- Normalized cosine similarity, with zero vectors assigned zero score.
+- Deterministic tie-breaking by item ID; duplicate identifiers and invalid dimensions are rejected.
+- Precision@k, recall@k and binary nDCG@k. Precision uses the requested k as its denominator even when fewer results are returned.
+- Empty relevance sets return zero for recall and nDCG.
+
+## Example
+
+The synthetic query excludes item A; the top two results are B and D. The illustrative held-out relevant set is B and C, so precision@2 and recall@2 are both 0.5. This deliberately imperfect example demonstrates evaluation, not performance on real data.
+
+## Limitations
+
+The item vectors and relevance labels are hand-authored synthetic fixtures. There is no trained model, live personalization, production traffic, or external dataset evaluation. The implementation scores all items in memory; approximate nearest-neighbor indexing and larger-scale evaluation are possible extensions.
+
+## Files
+
+- `ranking.mjs`: retrieval and metric functions.
+- `demo.mjs`: reproducible example.
+- `ranking.test.mjs`: nine tests for ranking, metrics and edge cases.
+
