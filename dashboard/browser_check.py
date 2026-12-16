@@ -34,9 +34,13 @@ if __name__=="__main__":
                     page.get_by_role("heading",name="Paired category retrieval analysis",exact=True).wait_for()
                     page.get_by_role("heading",name="Trained model HTTP acceptance",exact=True).wait_for()
                     page.get_by_label("Query category").select_option("9")
-                    images=page.locator(".gallery img")
+                    images=page.locator(".gallery:not(.semantic-gallery) img")
                     assert images.count()==6
-                    page.wait_for_function("Array.from(document.querySelectorAll('.gallery img')).every(i=>i.complete&&i.naturalWidth>0)")
+                    page.wait_for_function("Array.from(document.querySelectorAll('.gallery:not(.semantic-gallery) img')).every(i=>i.complete&&i.naturalWidth>0)")
+                    page.get_by_role("heading",name="CLIP and FAISS semantic retrieval",exact=True).wait_for()
+                    page.get_by_role("combobox",name="Text prompt").select_option("9")
+                    assert page.locator(".semantic-gallery img").count()==5
+                    page.wait_for_function("Array.from(document.querySelectorAll('.semantic-gallery img')).every(i=>i.complete&&i.naturalWidth>0)")
                 if tab=="Recommendation":
                     page.get_by_role("heading",name="New-profile recommendation acceptance",exact=True).wait_for()
                     chart=page.locator(".panel").filter(has=page.get_by_role("heading",name="Method comparison",exact=True))

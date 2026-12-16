@@ -36,6 +36,9 @@ jobs:
       - name: Install CPU PyTorch
         if: matrix.project == 'visual-search-lab'
         run: pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Install semantic retrieval dependencies
+        if: matrix.project == 'visual-search-lab'
+        run: pip install -r projects/visual-search-lab/requirements-semantic.txt
       - name: Verify dataset TLS policy
         run: python -m unittest discover -s tools -v
       - name: Run unit tests
@@ -59,6 +62,7 @@ jobs:
               python projects/visual-search-lab/deep_retrieval.py data/fashion --report results/fashion.json --bundle vision-model
               python projects/visual-search-lab/check_live_api.py vision-model data/fashion --report results/fashion.json
               python projects/visual-search-lab/retrieval_analysis.py data/fashion vision-model --report results/fashion.json
+              python projects/visual-search-lab/clip_benchmark.py data/fashion --report results/fashion.json
               cp data/fashion/manifest.json results/manifest.json ;;
             ranking-lab)
               python tools/dataio.py movielens --out data/movielens
