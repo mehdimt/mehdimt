@@ -41,3 +41,7 @@ Run `python projects/spiking-learning-lab/robustness.py --report results/spiking
 ## Release acceptance extensions
 
 `python projects/spiking-learning-lab/inference.py --method hybrid` runs the classifier on the first held-out digit; pass `--image` with a JSON 8×8 pixel array in [0,16] for a local query. Decision scores are not probabilities. This retrains a fixed-seed baseline on the training subset.
+
+## Deeper evaluation
+
+A fixed 4/8/16/24/48-step LIF budget comparison refits the same classifier at each budget on five identical splits; reports accuracy, spike rates and CPU feature time. No selection using test results and no energy claims.

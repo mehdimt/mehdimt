@@ -6,6 +6,7 @@ from time import perf_counter
 import zipfile
 import numpy as np
 from bpr import fit_bpr
+from exposure import context,list_metrics
 
 
 def read_ratings(archive, member):
@@ -75,6 +76,7 @@ def evaluate(train, test, genres, k=10, users=943, items=1682, known_catalog_onl
         raise ValueError("No relevant test ratings")
     output = {}
     per_user={}
+    exposure_context=context(train,genres,items)
     support=np.zeros(users,dtype=int)
     for u,i,r,_ in train:
         support[u]+=int(r>=4)
@@ -83,11 +85,13 @@ def evaluate(train, test, genres, k=10, users=943, items=1682, known_catalog_onl
         coverage=set()
         hit_users=0
         reciprocal=[]
+        exposures=[]
         for u in active:
             order=np.argsort(-matrix[u],kind="stable")
             ranked=order[(~seen[u,order]) & available[order]][:k]
             rows.append(metrics(ranked,truth[u],k))
             coverage.update(map(int,ranked))
+            exposures.append(list_metrics(ranked,*exposure_context))
             hits=np.flatnonzero(np.isin(ranked,list(truth[u])))
             hit_users+=int(len(hits)>0)
             reciprocal.append(1/float(hits[0]+1) if len(hits) else 0.)
@@ -95,6 +99,7 @@ def evaluate(train, test, genres, k=10, users=943, items=1682, known_catalog_onl
         output[name]["catalog_coverage"] = len(coverage)/int(available.sum())
         output[name]["hit_rate_at_k"]=hit_users/len(active)
         output[name]["mrr_at_k"]=float(np.mean(reciprocal))
+        output[name].update(dict(zip(["novelty_bits_at_k","non_head_share_at_k","genre_diversity_at_k"],map(float,np.mean(exposures,axis=0)))))
         per_user[name]=np.asarray(rows)
     segments={}
     for label,mask in [("cold_no_positive",support[active]==0),("sparse_1_to_9", (support[active]>0)&(support[active]<10)),

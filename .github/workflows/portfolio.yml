@@ -58,6 +58,7 @@ jobs:
               python projects/visual-search-lab/fashion_benchmark.py data/fashion --out results/fashion.json
               python projects/visual-search-lab/deep_retrieval.py data/fashion --report results/fashion.json --bundle vision-model
               python projects/visual-search-lab/check_live_api.py vision-model data/fashion --report results/fashion.json
+              python projects/visual-search-lab/retrieval_analysis.py data/fashion vision-model --report results/fashion.json
               cp data/fashion/manifest.json results/manifest.json ;;
             ranking-lab)
               python tools/dataio.py movielens --out data/movielens
@@ -143,6 +144,7 @@ jobs:
       - run: python projects/spiking-learning-lab/experiment.py --out results/spiking.json
       - run: python projects/spiking-learning-lab/robustness.py --report results/spiking.json
       - run: python projects/spiking-learning-lab/inference.py
+      - run: python projects/spiking-learning-lab/step_sensitivity.py --report results/spiking.json
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-spiking-learning

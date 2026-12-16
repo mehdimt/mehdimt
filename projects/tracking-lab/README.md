@@ -87,3 +87,7 @@ Run `python projects/tracking-lab/diagnostics.py results/tracking.json --out res
 ## Release acceptance extensions
 
 For a local, non-published motion-region visualization: `python projects/tracking-lab/visualize.py data/video/vtest.avi --out results/preview.avi --frames 60`. The program reads back the MJPEG output and checks the frame count. Use only video you are authorized to process. CI deletes its rendered clip and retains only aggregate validation metadata.
+
+## Deeper evaluation
+
+The real-video report now includes aggregate track lifetimes, observed-frame counts, singleton share and internal gaps. These describe the tracker output, not accuracy or ground-truth identity continuity.

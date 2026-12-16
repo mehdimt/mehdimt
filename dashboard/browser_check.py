@@ -22,12 +22,16 @@ if __name__=="__main__":
                                 ("Recommendation","Chronological — train-observed catalog"),("Retail analytics","Rolling-origin forecast"),("Spiking learning","Method comparison")]:
                 page.get_by_role("button",name=tab,exact=True).click()
                 page.get_by_role("heading",name=heading,exact=True).wait_for()
+                if tab=="Object tracking":
+                    page.get_by_role("heading",name="Track lifecycle diagnostics",exact=True).wait_for()
                 if tab=="Retail analytics":
+                    page.get_by_role("heading",name="RFM customer bands",exact=True).wait_for()
                     cohort=page.get_by_role("combobox",name="Purchase cohort")
                     cohort.select_option(index=1)
                     assert cohort.input_value()
                     page.get_by_role("heading",name="Observed purchase cohorts",exact=True).wait_for()
                 if tab=="Visual search":
+                    page.get_by_role("heading",name="Paired category retrieval analysis",exact=True).wait_for()
                     page.get_by_role("heading",name="Trained model HTTP acceptance",exact=True).wait_for()
                     page.get_by_label("Query category").select_option("9")
                     images=page.locator(".gallery img")
@@ -41,6 +45,7 @@ if __name__=="__main__":
                     assert metric.input_value()=="ndcg_at_k"
                     assert chart.locator(".bar").count()==6
                 if tab=="Spiking learning":
+                    page.get_by_role("heading",name="LIF simulation budget",exact=True).wait_for()
                     page.get_by_role("heading",name="Held-out noise robustness",exact=True).wait_for()
                     metric=page.locator(".panel").filter(has=page.get_by_role("heading",name="Method comparison",exact=True)).get_by_role("combobox",name="Metric",exact=True)
                     metric.select_option("macro_f1_mean")
