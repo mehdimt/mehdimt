@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add an isolated TrackEval adapter for authorized MOT annotations, aggregate provenance, strict summary parsing, and CI acceptance using perfect and deliberately degraded synthetic observations. Keep official real-data results explicitly pending.
+- Point profile and evidence documentation to the verified PR #7 main checkpoint.
+
 - Export five independently importable project source snapshots with SHA-256 manifests, project-specific unit-check workflows and exact reproduction instructions.
 
 - Build a static portfolio landing page from verified evidence; test its navigation and offline demos; add an explicit, main-only Pages deployment workflow.

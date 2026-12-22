@@ -24,6 +24,7 @@ if __name__=="__main__":
                 page.get_by_role("heading",name=heading,exact=True).wait_for()
                 if tab=="Object tracking":
                     page.get_by_role("heading",name="Track lifecycle diagnostics",exact=True).wait_for()
+                    page.get_by_role("heading",name="TrackEval integration — synthetic only",exact=True).wait_for()
                 if tab=="Retail analytics":
                     page.get_by_role("heading",name="RFM customer bands",exact=True).wait_for()
                     cohort=page.get_by_role("combobox",name="Purchase cohort")

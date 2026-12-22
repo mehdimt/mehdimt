@@ -42,3 +42,7 @@ The CNN, adaptive ranking, stress test, forecasting and browser acceptance are s
 ## Verified interactive release — PR #3
 
 [CI run 49796801544](https://github.com/mehdimt/mehdimt/actions/runs/49796801544) passed all seven jobs. Main merge 3df3f05 has the identical source tree. The actual trained CNN handled browser uploads at 390 and 1440 pixels; 19 visual-search unit tests passed. The exported LIF hybrid matched Python predictions and decision scores on 450 held-out images, and its offline browser interface passed acceptance. Previous evaluation [run 49795835821](https://github.com/mehdimt/mehdimt/actions/runs/49795835821) established a CNN precision improvement of 0.0627 with conditional paired bootstrap interval [0.0515975, 0.0751]. These are fixed-protocol results, not external-validation or hardware-energy claims.
+
+## Verified semantic retrieval release — 7333b53
+
+[Main CI run 49807014237](https://github.com/mehdimt/mehdimt/actions/runs/49807014237) passed all seven jobs after PR #7. The source now includes frozen CLIP image/text retrieval, FAISS exact and approximate indices, a static portfolio site build, and five independent source packs. This verifies the implementation and its checks; it does not establish a public Pages deployment or an official MOT benchmark. The new TrackEval adapter prepares local annotated evaluation and checks its metric integration against labeled synthetic fixtures. Results should be read from the exact successful run; authorized real annotated sequences are still required.
