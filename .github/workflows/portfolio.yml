@@ -77,6 +77,12 @@ jobs:
               python projects/business-analytics-lab/cohort_export.py results/retail.json --out results/cohorts.csv
               cp data/retail/manifest.json results/manifest.json ;;
           esac
+      - name: Annotated TrackEval fixture acceptance
+        if: matrix.project == 'tracking-lab'
+        run: |
+          python -m venv /tmp/trackeval-env
+          /tmp/trackeval-env/bin/pip install -r projects/tracking-lab/requirements-trackeval.txt
+          /tmp/trackeval-env/bin/python projects/tracking-lab/check_trackeval.py --report results/tracking.json
       - name: Browser recommendation acceptance
         if: matrix.project == 'ranking-lab'
         run: |

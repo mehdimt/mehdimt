@@ -32,6 +32,18 @@ python -m unittest discover -s projects/tracking-lab -v
 
 The local renderer reads the resulting MJPEG clip back and verifies frame count. Use authorized video only. CI deletes its preview and publishes aggregate evidence, not the footage. For authorized MOT detections run `python projects/tracking-lab/mot_export.py /path/to/det.txt --frames 600 --method kalman --out results/MOT17-XX.txt` (set actual length). Optional KITTI oracle-box diagnostic: `python projects/tracking-lab/kitti_association.py /path/to/label_02 --category Car`.
 
+## Annotated evaluation (TrackEval integration)
+
+Install the isolated evaluation dependency in a new virtual environment, then use locally authorized sequences:
+
+```sh
+python -m venv .venv-trackeval
+.venv-trackeval/bin/python -m pip install -r projects/tracking-lab/requirements-trackeval.txt
+.venv-trackeval/bin/python projects/tracking-lab/evaluate_mot.py /path/to/authorized/sequences --benchmark MOT17 --out results/annotated-mot.json
+```
+
+Each sequence directory must contain `seqinfo.ini`, `gt/gt.txt` and `det/det.txt`; the actual sequence length comes from its metadata. Greedy, velocity and Kalman methods receive identical detections. TrackEval calculates HOTA, DetA, AssA, CLEAR MOTA, IDF1 and identity switches. Outputs contain aggregate scores, configuration and source hashes, not raw annotations. Local subsets are unofficial evaluations. The CI fixture checks perfect tracking and a purposely missing detection with the real metric engine; **synthetic fixture outcomes are not official MOTChallenge results**. Official annotated results remain pending authorized data.
+
 ## Implementation
 
 | File | Role |
@@ -44,6 +56,8 @@ The local renderer reads the resulting MJPEG clip back and verifies frame count.
 | [lifecycle.py](lifecycle.py) | Track lifetimes and gaps |
 | [visualize.py](visualize.py) | Local overlay |
 | [mot_export.py](mot_export.py) | MOT predictions |
+| [evaluate_mot.py](evaluate_mot.py) | Annotated TrackEval adapter |
+| [check_trackeval.py](check_trackeval.py) | Synthetic integration acceptance |
 
 ## Limitations and attribution
 
