@@ -51,6 +51,14 @@ The [semantic retrieval release (PR #7)](https://github.com/mehdimt/mehdimt/pull
 | [Movie recommendations](projects/ranking-lab/#interactive-recommendation-demo) | Local title search, preferences and ranked results |
 | [Benchmark observatory](PROJECTS.md) | Download the verified evidence archive and open its reports |
 
+## Public application development
+
+| Repository | Focus | Status |
+| :--- | :--- | :--- |
+| [InsightFlow AI](https://github.com/mehdimt/insightflow-ai) | FastAPI, DuckDB, pandas and React/TypeScript for local dataset profiling and exploration | [Active development](https://github.com/mehdimt/insightflow-ai/pull/1); not released |
+| [Machine Learning with Python](https://github.com/mehdimt/machine_learning_with_python_jadi) | Attributed educational notebooks, reproducibility and leakage-safe evaluation | [Modernization in review](https://github.com/mehdimt/machine_learning_with_python_jadi/pull/1); full notebook execution pending |
+| [Personal Blog](https://github.com/mehdimt/personal-blog) | Static HTML/CSS and Markdown learning project based on Kevin Powell's starter | [Accessibility improvements in review](https://github.com/mehdimt/personal-blog/pull/1) |
+
 ## Research & professional work
 
 - **Intelligent perception:** multi-object tracking, autonomous-driving perception, SNN + BLS and KITTI-related research interests.
